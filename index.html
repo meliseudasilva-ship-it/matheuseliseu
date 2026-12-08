@@ -3,289 +3,2300 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matheus Eliseu | Portfólio Profissional</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome para Ícones -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-        }
-        .social-btn {
-            transition: all 0.3s ease;
-        }
-        .social-btn:hover {
-            transform: translateY(-3px);
-        }
-    </style>
-</head>
-<body class="text-slate-800 antialiased">
+    <title id="page-title">Matheus Eliseu | Portfólio Profissional</title>
 
-    <!-- Hero Section -->
-    <header class="bg-slate-900 text-white py-16 px-6 lg:px-20 relative overflow-hidden">
-        <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
-        <div class="max-w-5xl mx-auto relative z-10 flex flex-col md:flex-row items-center gap-10">
-            <!-- Foto de Perfil -->
-            <div class="w-48 h-48 md:w-64 md:h-64 flex-shrink-0">
-                <img src="Sans titre 21.jpg" alt="Matheus Eliseu" class="w-full h-full object-cover rounded-full border-4 border-emerald-500 shadow-xl shadow-emerald-500/20" onerror="this.src='https://via.placeholder.com/256/10b981/ffffff?text=ME'">
+    <!-- Favicon configurado com a foto enviada (com suporte automático a fallback via JS) -->
+    <link id="dynamic-favicon" rel="icon" type="image/jpeg" href="foto-perfil.jpg">
+    <link id="dynamic-apple-icon" rel="apple-touch-icon" href="foto-perfil.jpg">
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Config: Design Tokens, Tipografia e Animações -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#050811',
+                            900: '#0B101D',
+                            800: '#121A2D',
+                            700: '#1D2842',
+                        },
+                        emeraldBrand: {
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                        },
+                    },
+                    keyframes: {
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        eqBar: {
+                            '0%, 100%': { height: '25%' },
+                            '50%': { height: '100%' },
+                        },
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                    },
+                    animation: {
+                        floatSlow: 'floatSlow 6s ease-in-out infinite',
+                        eq1: 'eqBar 1.1s ease-in-out infinite',
+                        eq2: 'eqBar 0.85s ease-in-out infinite 0.15s',
+                        eq3: 'eqBar 1.25s ease-in-out infinite 0.3s',
+                        eq4: 'eqBar 0.95s ease-in-out infinite 0.45s',
+                        fadeUp: 'fadeUp 0.6s ease-out forwards',
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+<body class="bg-obsidian-950 text-slate-200 font-sans antialiased overflow-x-hidden selection:bg-emeraldBrand-500 selection:text-obsidian-950">
+
+    <!-- ===================================================================== -->
+    <!-- BARRA DE NAVEGAÇÃO FIXA COM CONTADOR DE VISITANTES E TRADUTOR         -->
+    <!-- ===================================================================== -->
+    <nav id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-obsidian-950/75 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-3">
+
+                <!-- Logo / Foto de Perfil na Barra Superior (substitui o ME verde pela sua foto) -->
+                <a href="#inicio" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emeraldBrand-500 to-teal-600 p-0.5 shadow-lg shadow-emeraldBrand-500/20 group-hover:scale-105 transition-transform overflow-hidden">
+                        <img
+                            id="nav-profile-photo"
+                            src="foto-perfil.jpg"
+                            alt="Matheus Eliseu"
+                            class="w-full h-full rounded-[10px] object-cover object-top bg-obsidian-950"
+                        >
+                        <div id="nav-profile-fallback" class="hidden w-full h-full rounded-[10px] bg-obsidian-950 items-center justify-center font-black text-white tracking-tight text-sm">
+                            ME<span class="text-emeraldBrand-400">.</span>
+                        </div>
+                    </div>
+                    <div class="hidden sm:block">
+                        <p class="text-sm font-bold text-white leading-tight">Matheus Eliseu</p>
+                        <p class="text-[11px] text-emeraldBrand-400 font-medium" data-i18n="nav_sub">Portfólio Profissional</p>
+                    </div>
+                </a>
+
+                <!-- Links de Navegação (Desktop) -->
+                <div class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+                    <a href="#inicio" class="hover:text-emeraldBrand-400 transition-colors" data-i18n="nav_home">Início</a>
+                    <a href="#projetos" class="hover:text-emeraldBrand-400 transition-colors" data-i18n="nav_projects">Projetos</a>
+                    <a href="#criatividade" class="hover:text-emeraldBrand-400 transition-colors" data-i18n="nav_creative">Música & Ebook</a>
+                    <a href="#experiencia" class="hover:text-emeraldBrand-400 transition-colors" data-i18n="nav_exp">Experiência</a>
+                    <a href="#competencias" class="hover:text-emeraldBrand-400 transition-colors" data-i18n="nav_skills">Competências</a>
+                    <a href="#contato" class="hover:text-emeraldBrand-400 transition-colors" data-i18n="nav_contact">Contato</a>
+                </div>
+
+                <!-- Controles Interativos: Botão Visitantes + Botão Tradutor + Menu Mobile -->
+                <div class="flex items-center gap-2 sm:gap-3">
+
+                    <!-- Botão de Contagem de Visitantes -->
+                    <button
+                        id="visitor-btn"
+                        type="button"
+                        onclick="openVisitorModal()"
+                        aria-label="Contador de Visitantes"
+                        class="flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-obsidian-800/90 hover:bg-obsidian-700 border border-emeraldBrand-500/30 hover:border-emeraldBrand-400 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-emeraldBrand-500/10 transition-all active:scale-95"
+                    >
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emeraldBrand-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emeraldBrand-500"></span>
+                        </span>
+                        <i class="fas fa-eye text-emeraldBrand-400 text-xs"></i>
+                        <span id="visitor-count-badge" class="tabular-nums font-bold">1</span>
+                        <span class="hidden md:inline text-slate-400 font-normal" data-i18n="visitors_label">visitantes</span>
+                    </button>
+
+                    <!-- Botão Seletor de Idioma (PT, ES, EN, DE, JA) -->
+                    <div class="relative" id="lang-dropdown-wrapper">
+                        <button
+                            id="lang-toggle-btn"
+                            type="button"
+                            onclick="toggleLangMenu()"
+                            aria-haspopup="true"
+                            aria-expanded="false"
+                            class="flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-emeraldBrand-500/15 hover:bg-emeraldBrand-500/25 border border-emeraldBrand-500/40 text-xs sm:text-sm font-semibold text-emeraldBrand-300 transition-all active:scale-95"
+                        >
+                            <i class="fas fa-globe text-emeraldBrand-400"></i>
+                            <span id="current-lang-label">PT</span>
+                            <i id="lang-chevron" class="fas fa-chevron-down text-[10px] transition-transform duration-200"></i>
+                        </button>
+
+                        <!-- Menu Dropdown de Idiomas -->
+                        <div
+                            id="lang-menu"
+                            class="hidden absolute right-0 mt-2 w-48 rounded-2xl bg-obsidian-900/95 backdrop-blur-xl border border-white/15 shadow-2xl shadow-black/60 p-1.5 z-50"
+                        >
+                            <button type="button" onclick="setLang('pt')" data-lang-option="pt" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-white bg-emeraldBrand-500/20 hover:bg-emeraldBrand-500/20 transition-colors">
+                                <span class="flex items-center gap-2.5"><span class="text-base">🇧🇷</span> Português (BR)</span>
+                                <i class="fas fa-check text-emeraldBrand-400 text-xs lang-check"></i>
+                            </button>
+                            <button type="button" onclick="setLang('es')" data-lang-option="es" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-white transition-colors">
+                                <span class="flex items-center gap-2.5"><span class="text-base">🇪🇸</span> Español</span>
+                                <i class="fas fa-check text-emeraldBrand-400 text-xs lang-check hidden"></i>
+                            </button>
+                            <button type="button" onclick="setLang('en')" data-lang-option="en" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-white transition-colors">
+                                <span class="flex items-center gap-2.5"><span class="text-base">🇺🇸</span> English</span>
+                                <i class="fas fa-check text-emeraldBrand-400 text-xs lang-check hidden"></i>
+                            </button>
+                            <button type="button" onclick="setLang('de')" data-lang-option="de" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-white transition-colors">
+                                <span class="flex items-center gap-2.5"><span class="text-base">🇩🇪</span> Deutsch</span>
+                                <i class="fas fa-check text-emeraldBrand-400 text-xs lang-check hidden"></i>
+                            </button>
+                            <button type="button" onclick="setLang('ja')" data-lang-option="ja" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-white transition-colors">
+                                <span class="flex items-center gap-2.5"><span class="text-base">🇯🇵</span> 日本語</span>
+                                <i class="fas fa-check text-emeraldBrand-400 text-xs lang-check hidden"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Botão Menu Mobile -->
+                    <button
+                        id="mobile-menu-btn"
+                        type="button"
+                        onclick="toggleMobileMenu()"
+                        aria-label="Abrir Menu"
+                        class="lg:hidden p-2.5 rounded-xl bg-obsidian-800 border border-white/10 text-slate-200 hover:text-emeraldBrand-400 transition-colors"
+                    >
+                        <i id="mobile-menu-icon" class="fas fa-bars text-base"></i>
+                    </button>
+                </div>
             </div>
-            
-            <!-- Info Header -->
-            <div class="text-center md:text-left flex-1">
-                <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight">Matheus Eliseu</h1>
-                <p class="text-xl md:text-2xl text-emerald-400 font-medium mb-4">
-                    Especialista em Atendimento | Marketing Digital | Web Designer | Compositor
-                </p>
-                <p class="text-slate-300 leading-relaxed mb-8 max-w-2xl">
-                    Profissional com mais de 10 anos de experiência em Atendimento ao Cliente e Marketing Digital. Empatia, comunicação multicanal e foco na resolução ágil e humanizada de conflitos. Além da carreira corporativa, expresso minha criatividade através da música.
-                </p>
-                
-                <!-- Botões de Contato / Redes -->
-                <div class="flex flex-wrap justify-center md:justify-start gap-4">
-                    <a href="https://wa.me/5521972515504" target="_blank" class="social-btn bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3 rounded-full font-semibold flex items-center gap-2 shadow-lg">
-                        <i class="fab fa-whatsapp text-xl"></i> Fale Comigo
-                    </a>
-                    <a href="https://www.instagram.com/matheusaguiar.es/" target="_blank" class="social-btn bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white px-6 py-3 rounded-full font-semibold flex items-center gap-2 shadow-lg">
-                        <i class="fab fa-instagram text-xl"></i> Instagram
-                    </a>
-                    <a href="https://open.spotify.com/intl-pt/artist/7zhoHBAheG9qYTmgiJEmBq" target="_blank" class="social-btn bg-[#1DB954] hover:bg-[#1ed760] text-white px-6 py-3 rounded-full font-semibold flex items-center gap-2 shadow-lg">
-                        <i class="fab fa-spotify text-xl"></i> Meu Spotify
-                    </a>
-                    <!-- Novo Botão do Ebook -->
-                    <a href="https://pay.monetizze.com.br/DZG353391" target="_blank" class="social-btn bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full font-semibold flex items-center gap-2 shadow-lg">
-                        <i class="fas fa-book text-xl"></i> Meu Ebook
-                    </a>
+        </div>
+
+        <!-- Gaveta de Navegação Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-obsidian-900/95 backdrop-blur-xl border-t border-white/10 px-4 py-4 space-y-1">
+            <a href="#inicio" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-emeraldBrand-400" data-i18n="nav_home">Início</a>
+            <a href="#projetos" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-emeraldBrand-400" data-i18n="nav_projects">Projetos</a>
+            <a href="#criatividade" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-emeraldBrand-400" data-i18n="nav_creative">Música & Ebook</a>
+            <a href="#experiencia" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-emeraldBrand-400" data-i18n="nav_exp">Experiência</a>
+            <a href="#competencias" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-emeraldBrand-400" data-i18n="nav_skills">Competências</a>
+            <a href="#contato" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-emeraldBrand-400" data-i18n="nav_contact">Contato</a>
+        </div>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO HERO COM PARALLAX MULTI-CAMADA                                  -->
+    <!-- ===================================================================== -->
+    <header id="inicio" class="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden">
+
+        <!-- Camada Parallax de Fundo 1 (Imagem de fundo com deslocamento JS + fallback bg-fixed) -->
+        <div
+            data-parallax-speed="0.35"
+            class="parallax-layer absolute -inset-y-24 inset-x-0 bg-cover bg-center bg-no-repeat bg-[url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2070&auto=format&fit=crop')] opacity-35 will-change-transform"
+        ></div>
+
+        <!-- Sobreposição Gradiente Profunda -->
+        <div class="absolute inset-0 bg-gradient-to-b from-obsidian-950/85 via-obsidian-950/80 to-obsidian-950"></div>
+
+        <!-- Orbes Luminosos com Parallax Independente -->
+        <div data-parallax-speed="0.2" class="parallax-layer pointer-events-none absolute top-24 -left-24 w-80 h-80 rounded-full bg-emeraldBrand-500/20 blur-3xl"></div>
+        <div data-parallax-speed="-0.15" class="parallax-layer pointer-events-none absolute bottom-16 -right-24 w-96 h-96 rounded-full bg-cyan-500/15 blur-3xl"></div>
+
+        <!-- Conteúdo Principal do Hero -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <!-- Coluna Esquerda: Texto e CTAs -->
+                <div class="lg:col-span-7 text-center lg:text-left order-2 lg:order-1">
+                    <!-- Badge de Disponibilidade -->
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emeraldBrand-500/10 border border-emeraldBrand-500/30 text-emeraldBrand-300 text-xs sm:text-sm font-medium mb-6">
+                        <span class="w-2 h-2 rounded-full bg-emeraldBrand-400 animate-pulse"></span>
+                        <span data-i18n="hero_badge">Disponível para projetos & oportunidades • Rio de Janeiro, RJ</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-7xl font-black text-white tracking-tight leading-[1.08] mb-5">
+                        Matheus <span class="bg-gradient-to-r from-emeraldBrand-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">Eliseu</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl lg:text-2xl font-semibold text-emeraldBrand-400 mb-6" data-i18n="hero_role">
+                        Especialista em Atendimento • Marketing Digital • Web Designer • Compositor
+                    </p>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8" data-i18n="hero_bio">
+                        Profissional com mais de 10 anos de sólida experiência em Atendimento ao Cliente, Marketing Digital e Relacionamento Multicanal. Uno empatia, escuta ativa e design estratégico para transformar jornadas digitais em resultados memoráveis — além de expressar minha arte como compositor.
+                    </p>
+
+                    <!-- Botões de Ação Principais -->
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-3 sm:gap-4 mb-10">
+                        <a
+                            href="https://wa.me/5521972515504"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-emeraldBrand-500 hover:bg-emeraldBrand-600 text-obsidian-950 font-bold text-sm sm:text-base shadow-xl shadow-emeraldBrand-500/25 hover:-translate-y-0.5 transition-all"
+                        >
+                            <i class="fab fa-whatsapp text-lg"></i>
+                            <span data-i18n="btn_whatsapp">Fale Comigo</span>
+                        </a>
+
+                        <a
+                            href="#projetos"
+                            class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm sm:text-base backdrop-blur-md hover:-translate-y-0.5 transition-all"
+                        >
+                            <i class="fas fa-laptop-code text-emeraldBrand-400"></i>
+                            <span data-i18n="btn_see_projects">Ver Projetos</span>
+                        </a>
+
+                        <a
+                            href="https://open.spotify.com/intl-pt/artist/7zhoHBAheG9qYTmgiJEmBq"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-2xl bg-[#1DB954]/15 hover:bg-[#1DB954] border border-[#1DB954]/40 text-[#1DB954] hover:text-obsidian-950 font-semibold text-sm sm:text-base transition-all hover:-translate-y-0.5"
+                        >
+                            <i class="fab fa-spotify text-lg"></i>
+                            <span data-i18n="btn_spotify">Meu Spotify</span>
+                        </a>
+
+                        <a
+                            href="https://pay.monetizze.com.br/DZG353391"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-2xl bg-blue-500/15 hover:bg-blue-600 border border-blue-500/40 text-blue-300 hover:text-white font-semibold text-sm sm:text-base transition-all hover:-translate-y-0.5"
+                        >
+                            <i class="fas fa-book-open text-base"></i>
+                            <span data-i18n="btn_ebook">Meu Ebook</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Foto de Perfil com Moldura Premium -->
+                <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
+                    <div class="relative group animate-floatSlow">
+                        <!-- Halo Gradiente -->
+                        <div class="absolute -inset-2 rounded-full bg-gradient-to-tr from-emeraldBrand-500 via-cyan-400 to-purple-500 opacity-40 blur-2xl group-hover:opacity-70 transition-opacity duration-500"></div>
+
+                        <!-- Anel Externo Decorativo -->
+                        <div class="relative p-2 rounded-full bg-gradient-to-tr from-emeraldBrand-500/80 via-white/20 to-cyan-400/80 shadow-2xl">
+                            <img
+                                id="profile-photo"
+                                src="foto-perfil.jpg"
+                                alt="Foto de Matheus Eliseu"
+                                class="w-56 h-56 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full object-cover object-top bg-obsidian-800 border-4 border-obsidian-950"
+                            >
+                        </div>
+
+                        <!-- Card Flutuante 1: Experiência -->
+                        <div class="absolute -bottom-3 -left-2 sm:-left-6 bg-obsidian-900/90 backdrop-blur-xl border border-white/15 rounded-2xl px-4 py-3 shadow-2xl flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emeraldBrand-500/20 text-emeraldBrand-400 flex items-center justify-center">
+                                <i class="fas fa-award text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-base font-extrabold text-white leading-none">+10 Anos</p>
+                                <p class="text-[11px] text-slate-400 mt-0.5" data-i18n="float_exp">Atendimento & Digital</p>
+                            </div>
+                        </div>
+
+                        <!-- Card Flutuante 2: Localização -->
+                        <div class="hidden sm:flex absolute top-6 -right-6 bg-obsidian-900/90 backdrop-blur-xl border border-white/15 rounded-2xl px-3.5 py-2.5 shadow-2xl items-center gap-2">
+                            <i class="fas fa-map-marker-alt text-emeraldBrand-400 text-sm"></i>
+                            <span class="text-xs font-semibold text-white">Rio de Janeiro, RJ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Faixa de Métricas de Destaque -->
+            <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="rounded-2xl bg-obsidian-900/70 backdrop-blur-md border border-white/10 p-5 text-center hover:border-emeraldBrand-500/40 transition-colors">
+                    <p class="text-2xl sm:text-3xl font-black text-white">10+</p>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="stat_1">Anos de Experiência</p>
+                </div>
+                <div class="rounded-2xl bg-obsidian-900/70 backdrop-blur-md border border-white/10 p-5 text-center hover:border-emeraldBrand-500/40 transition-colors">
+                    <p class="text-2xl sm:text-3xl font-black text-emeraldBrand-400">4+</p>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="stat_2">Projetos & Sistemas Web</p>
+                </div>
+                <div class="rounded-2xl bg-obsidian-900/70 backdrop-blur-md border border-white/10 p-5 text-center hover:border-emeraldBrand-500/40 transition-colors">
+                    <p class="text-2xl sm:text-3xl font-black text-white">9 <span class="text-base font-bold text-emeraldBrand-400" data-i18n="stat_years">anos</span></p>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="stat_3">Excelência no Setor de Saúde</p>
+                </div>
+                <div class="rounded-2xl bg-obsidian-900/70 backdrop-blur-md border border-white/10 p-5 text-center hover:border-emeraldBrand-500/40 transition-colors">
+                    <p class="text-2xl sm:text-3xl font-black text-cyan-400">5</p>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="stat_4">Idiomas no Portfólio</p>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Secção de Projetos Web Design -->
-    <section class="max-w-5xl mx-auto px-6 pt-16">
-        <h2 class="text-3xl font-bold text-slate-800 border-b-2 border-emerald-500 pb-2 inline-block mb-8">
-            <i class="fas fa-laptop-code text-emerald-500 mr-2"></i> Projetos de Web Design
-        </h2>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            
-            <!-- Projeto 1: Deputado Estadual -->
-            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-md transition-shadow flex flex-col h-full">
-                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mb-4">
-                    <i class="fas fa-landmark text-xl"></i>
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO DE PROJETOS DE WEB DESIGN & SISTEMAS INTERATIVOS                -->
+    <!-- ===================================================================== -->
+    <section id="projetos" class="relative py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal-on-scroll opacity-0 translate-y-6 transition-all duration-700">
+            <div>
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="h-0.5 w-10 bg-emeraldBrand-500 rounded-full"></span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-emeraldBrand-400" data-i18n="proj_kicker">Portfólio Selecionado</span>
                 </div>
-                <h3 class="text-xl font-bold text-slate-800 mb-2">Deputado Estadual</h3>
-                <p class="text-slate-600 text-sm mb-6 flex-grow">
-                    Site institucional voltado para figura pública. Design focado em transparência, apresentação de propostas e engajamento digital com o eleitorado.
-                </p>
-                <a href="https://meliseudasilva-ship-it.github.io/deputadoestadual/" target="_blank" class="inline-flex items-center justify-center bg-slate-100 text-slate-700 hover:bg-emerald-500 hover:text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition-colors mt-auto w-full group">
-                    Visitar o Site <i class="fas fa-external-link-alt ml-2 text-xs group-hover:translate-x-1 transition-transform"></i>
-                </a>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight" data-i18n="proj_title">
+                    Projetos de Web Design & Sistemas
+                </h2>
             </div>
+            <p class="text-slate-400 max-w-md text-sm sm:text-base leading-relaxed" data-i18n="proj_subtitle">
+                Interfaces responsivas, landing pages estratégicas e aplicações web funcionais criadas com foco em clareza, estética e conversão.
+            </p>
+        </div>
 
-            <!-- Projeto 2: Belle Boutique -->
-            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-md transition-shadow flex flex-col h-full">
-                <div class="w-12 h-12 bg-pink-100 text-pink-600 rounded-lg flex items-center justify-center mb-4">
-                    <i class="fas fa-shopping-bag text-xl"></i>
+        <!-- Grid de 4 Projetos (incluindo o Sistema de Banco de Dados anexado) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+
+            <!-- PROJETO DESTAQUE: Banco de Dados de Funcionários (Arquivo Anexado com Demo ao Vivo) -->
+            <article class="reveal-on-scroll opacity-0 translate-y-6 transition-all duration-700 md:col-span-2 group relative rounded-3xl bg-gradient-to-br from-obsidian-800/90 via-obsidian-900/95 to-obsidian-900 border border-emeraldBrand-500/35 hover:border-emeraldBrand-400 p-6 sm:p-8 lg:p-10 shadow-2xl overflow-hidden">
+                <div class="absolute top-0 right-0 w-72 h-72 bg-emeraldBrand-500/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emeraldBrand-500/15 border border-emeraldBrand-500/30 text-emeraldBrand-300 text-xs font-bold mb-4">
+                            <i class="fas fa-bolt"></i>
+                            <span data-i18n="proj0_tag">Aplicação Web Interativa • Destaque</span>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-3" data-i18n="proj0_title">
+                            Sistema de Banco de Dados — Funcionários
+                        </h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6" data-i18n="proj0_desc">
+                            Sistema web completo em arquivo único com cadastro, edição, exclusão, busca instantânea, filtros por departamento e status, armazenamento local offline e exportação direta para Excel (.xls) e CSV.
+                        </p>
+
+                        <!-- Tags de Tecnologias -->
+                        <div class="flex flex-wrap gap-2 mb-7">
+                            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-300">HTML5 & JS Puro</span>
+                            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-300">LocalStorage Offline</span>
+                            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-300">Exportação Excel (.xls)</span>
+                            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-300">CRUD Completo</span>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3">
+                            <button
+                                type="button"
+                                onclick="openDbDemoModal()"
+                                class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-emeraldBrand-500 hover:bg-emeraldBrand-600 text-obsidian-950 font-bold text-sm shadow-lg shadow-emeraldBrand-500/20 transition-all hover:-translate-y-0.5"
+                            >
+                                <i class="fas fa-play-circle text-base"></i>
+                                <span data-i18n="btn_open_demo">Testar Sistema (Demo Interativa)</span>
+                            </button>
+                            <button
+                                type="button"
+                                onclick="exportDemoExcel()"
+                                class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-sm transition-all"
+                            >
+                                <i class="fas fa-file-excel text-emeraldBrand-400"></i>
+                                <span data-i18n="btn_export_sample">Baixar Planilha (.xls)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mini Preview Visual do Dashboard -->
+                    <div class="lg:col-span-5">
+                        <div class="rounded-2xl bg-obsidian-950 border border-white/10 p-4 shadow-inner">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emeraldBrand-500/80"></span>
+                                </div>
+                                <span class="text-[11px] font-mono text-slate-400">banco-de-dados-funcionarios.html</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 mb-3">
+                                <div class="rounded-xl bg-obsidian-900 border border-white/5 p-2.5 text-center">
+                                    <p class="text-[10px] text-slate-400 uppercase" data-i18n="demo_total">Total</p>
+                                    <p class="text-lg font-extrabold text-white" id="preview-total-count">5</p>
+                                </div>
+                                <div class="rounded-xl bg-obsidian-900 border border-white/5 p-2.5 text-center">
+                                    <p class="text-[10px] text-slate-400 uppercase" data-i18n="demo_depts">Áreas</p>
+                                    <p class="text-lg font-extrabold text-cyan-400" id="preview-dept-count">5</p>
+                                </div>
+                                <div class="rounded-xl bg-obsidian-900 border border-white/5 p-2.5 text-center">
+                                    <p class="text-[10px] text-slate-400 uppercase" data-i18n="demo_active">Ativos</p>
+                                    <p class="text-lg font-extrabold text-emeraldBrand-400" id="preview-active-count">4</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2 text-xs">
+                                <div class="flex items-center justify-between rounded-xl bg-obsidian-900/90 px-3 py-2 border border-white/5">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-7 h-7 rounded-full bg-emeraldBrand-500/20 text-emeraldBrand-300 font-bold flex items-center justify-center text-[10px]">AS</span>
+                                        <div>
+                                            <p class="font-semibold text-white">Ana Souza</p>
+                                            <p class="text-[10px] text-slate-400">Gerente • Administrativo</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded-full bg-emeraldBrand-500/15 text-emeraldBrand-400 text-[10px] font-bold">Ativo</span>
+                                </div>
+                                <div class="flex items-center justify-between rounded-xl bg-obsidian-900/90 px-3 py-2 border border-white/5">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-7 h-7 rounded-full bg-amber-500/20 text-amber-300 font-bold flex items-center justify-center text-[10px]">DS</span>
+                                        <div>
+                                            <p class="font-semibold text-white">Diego Santos</p>
+                                            <p class="text-[10px] text-slate-400">Aux. Financeiro • Financeiro</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px] font-bold">Férias</span>
+                                </div>
+                                <div class="flex items-center justify-between rounded-xl bg-obsidian-900/90 px-3 py-2 border border-white/5">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-7 h-7 rounded-full bg-purple-500/20 text-purple-300 font-bold flex items-center justify-center text-[10px]">FA</span>
+                                        <div>
+                                            <p class="font-semibold text-white">Fernanda Alves</p>
+                                            <p class="text-[10px] text-slate-400">Designer • Marketing</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded-full bg-emeraldBrand-500/15 text-emeraldBrand-400 text-[10px] font-bold">Ativo</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <h3 class="text-xl font-bold text-slate-800 mb-2">Belle Boutique</h3>
-                <p class="text-slate-600 text-sm mb-6 flex-grow">
-                    Vitrine virtual elegante para loja de moda. Layout responsivo projetado para destacar produtos com sofisticação e facilitar a navegação do cliente.
-                </p>
-                <a href="https://meliseudasilva-ship-it.github.io/belleboutique/" target="_blank" class="inline-flex items-center justify-center bg-slate-100 text-slate-700 hover:bg-emerald-500 hover:text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition-colors mt-auto w-full group">
-                    Visitar o Site <i class="fas fa-external-link-alt ml-2 text-xs group-hover:translate-x-1 transition-transform"></i>
-                </a>
-            </div>
+            </article>
 
-            <!-- Projeto 3: Vet Vida -->
-            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-md transition-shadow flex flex-col h-full">
-                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center mb-4">
-                    <i class="fas fa-paw text-xl"></i>
+            <!-- PROJETO 1: Deputado Estadual -->
+            <article class="reveal-on-scroll opacity-0 translate-y-6 transition-all duration-700 group rounded-3xl bg-obsidian-900/80 backdrop-blur-md border border-white/10 hover:border-blue-400/50 p-7 flex flex-col justify-between shadow-xl hover:-translate-y-1">
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-blue-500/15 border border-blue-500/30 text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i class="fas fa-landmark text-2xl"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-300 text-xs font-semibold" data-i18n="proj1_cat">Site Institucional</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-3" data-i18n="proj1_title">Deputado Estadual</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-8" data-i18n="proj1_desc">
+                        Site institucional voltado para figura pública. Design focado em transparência, apresentação de propostas e engajamento digital com o eleitorado.
+                    </p>
                 </div>
-                <h3 class="text-xl font-bold text-slate-800 mb-2">Vet Vida</h3>
-                <p class="text-slate-600 text-sm mb-6 flex-grow">
-                    Landing page para clínica veterinária. Estrutura acolhedora que transmite confiança e cuidado, com áreas claras para serviços e contactos.
-                </p>
-                <a href="https://meliseudasilva-ship-it.github.io/vetvida/" target="_blank" class="inline-flex items-center justify-center bg-slate-100 text-slate-700 hover:bg-emerald-500 hover:text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition-colors mt-auto w-full group">
-                    Visitar o Site <i class="fas fa-external-link-alt ml-2 text-xs group-hover:translate-x-1 transition-transform"></i>
+                <a
+                    href="https://meliseudasilva-ship-it.github.io/deputadoestadual/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full py-3.5 px-5 rounded-2xl bg-obsidian-800 hover:bg-blue-600 border border-white/10 hover:border-blue-500 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-all"
+                >
+                    <span data-i18n="btn_visit">Visitar o Site</span>
+                    <i class="fas fa-arrow-up-right-from-square text-xs"></i>
                 </a>
-            </div>
+            </article>
 
+            <!-- PROJETO 2: Belle Boutique -->
+            <article class="reveal-on-scroll opacity-0 translate-y-6 transition-all duration-700 group rounded-3xl bg-obsidian-900/80 backdrop-blur-md border border-white/10 hover:border-pink-400/50 p-7 flex flex-col justify-between shadow-xl hover:-translate-y-1">
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-pink-500/15 border border-pink-500/30 text-pink-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i class="fas fa-shopping-bag text-2xl"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-pink-500/10 text-pink-300 text-xs font-semibold" data-i18n="proj2_cat">Vitrine Digital</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-3" data-i18n="proj2_title">Belle Boutique</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-8" data-i18n="proj2_desc">
+                        Vitrine virtual elegante para loja de moda. Layout responsivo projetado para destacar produtos com sofisticação e facilitar a navegação do cliente.
+                    </p>
+                </div>
+                <a
+                    href="https://meliseudasilva-ship-it.github.io/belleboutique/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full py-3.5 px-5 rounded-2xl bg-obsidian-800 hover:bg-pink-600 border border-white/10 hover:border-pink-500 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-all"
+                >
+                    <span data-i18n="btn_visit">Visitar o Site</span>
+                    <i class="fas fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+            </article>
+
+            <!-- PROJETO 3: Vet Vida -->
+            <article class="reveal-on-scroll opacity-0 translate-y-6 transition-all duration-700 md:col-span-2 group rounded-3xl bg-obsidian-900/80 backdrop-blur-md border border-white/10 hover:border-emeraldBrand-400/50 p-7 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xl hover:-translate-y-1">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-emeraldBrand-500/15 border border-emeraldBrand-500/30 text-emeraldBrand-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i class="fas fa-paw text-3xl"></i>
+                    </div>
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-emeraldBrand-500/10 text-emeraldBrand-300 text-xs font-semibold mb-2" data-i18n="proj3_cat">Landing Page</span>
+                        <h3 class="text-2xl font-bold text-white mb-2" data-i18n="proj3_title">Vet Vida</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed max-w-2xl" data-i18n="proj3_desc">
+                            Landing page para clínica veterinária. Estrutura acolhedora que transmite confiança e cuidado, com áreas claras para serviços e contatos.
+                        </p>
+                    </div>
+                </div>
+                <a
+                    href="https://meliseudasilva-ship-it.github.io/vetvida/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="shrink-0 py-3.5 px-7 rounded-2xl bg-obsidian-800 hover:bg-emeraldBrand-500 border border-white/10 hover:border-emeraldBrand-400 text-white hover:text-obsidian-950 text-sm font-bold flex items-center justify-center gap-2 transition-all"
+                >
+                    <span data-i18n="btn_visit">Visitar o Site</span>
+                    <i class="fas fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+            </article>
         </div>
     </section>
 
-    <!-- Main Content -->
-    <main class="max-w-5xl mx-auto px-6 py-16 grid grid-cols-1 lg:grid-cols-3 gap-10">
-        
-        <!-- Coluna Esquerda (Competências e Formação) -->
-        <aside class="space-y-10 lg:col-span-1">
-            
-            <!-- Compositor Destaque -->
-            <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 text-center">
-                <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <i class="fas fa-music text-2xl"></i>
-                </div>
-                <h3 class="text-xl font-bold mb-2">Compositor</h3>
-                <p class="text-slate-600 text-sm mb-4">
-                    Conheça meu trabalho autoral e minhas composições disponíveis nas plataformas digitais.
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO PARALLAX INTERMEDIÁRIA: MÚSICA (COMPOSITOR) & EBOOK             -->
+    <!-- ===================================================================== -->
+    <section id="criatividade" class="relative py-28 overflow-hidden border-y border-white/10">
+        <!-- Fundo Parallax 2 -->
+        <div
+            data-parallax-speed="0.3"
+            class="parallax-layer absolute -inset-y-24 inset-x-0 bg-cover bg-center bg-no-repeat bg-[url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=2070&auto=format&fit=crop')] opacity-30 will-change-transform"
+        ></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-obsidian-950/95 via-obsidian-950/80 to-obsidian-950/95"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal-on-scroll opacity-0 translate-y-6 transition-all duration-700">
+                <span class="text-xs font-bold uppercase tracking-widest text-emeraldBrand-400" data-i18n="creative_kicker">Além do Corporativo</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mt-2 mb-4" data-i18n="creative_title">
+                    Expressão Artística & Publicações
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base" data-i18n="creative_subtitle">
+                    A comunicação também vive na arte e no conhecimento compartilhado. Conheça minhas composições musicais e meu material digital.
                 </p>
-                <a href="https://open.spotify.com/intl-pt/artist/7zhoHBAheG9qYTmgiJEmBq" target="_blank" class="inline-block bg-slate-900 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-slate-800 transition">
-                    Ouvir no Spotify <i class="fab fa-spotify ml-1 text-[#1DB954]"></i>
-                </a>
-            </section>
-
-            <!-- Competências -->
-            <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-                <h2 class="text-2xl font-bold text-slate-800 mb-6 border-b border-slate-100 pb-3"><i class="fas fa-star text-emerald-500 mr-2"></i> Competências</h2>
-                <div class="space-y-4">
-                    <div>
-                        <h4 class="font-semibold text-slate-700 text-sm mb-2">Atendimento</h4>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="bg-emerald-50 text-emerald-700 text-xs px-3 py-1 rounded-full font-medium border border-emerald-200">Trato com o Público</span>
-                            <span class="bg-emerald-50 text-emerald-700 text-xs px-3 py-1 rounded-full font-medium border border-emerald-200">Empatia & Escuta Ativa</span>
-                            <span class="bg-emerald-50 text-emerald-700 text-xs px-3 py-1 rounded-full font-medium border border-emerald-200">Resolução de Problemas</span>
-                        </div>
-                    </div>
-                    <div>
-                        <h4 class="font-semibold text-slate-700 text-sm mb-2">Comunicação e Marketing</h4>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="bg-blue-50 text-blue-700 text-xs px-3 py-1 rounded-full font-medium border border-blue-200">Atendimento Multicanal</span>
-                            <span class="bg-blue-50 text-blue-700 text-xs px-3 py-1 rounded-full font-medium border border-blue-200">Gestão de Comunidades</span>
-                            <span class="bg-blue-50 text-blue-700 text-xs px-3 py-1 rounded-full font-medium border border-blue-200">Comunicação Assertiva</span>
-                        </div>
-                    </div>
-                    <div>
-                        <h4 class="font-semibold text-slate-700 text-sm mb-2">Gestão e Operacional</h4>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="bg-purple-50 text-purple-700 text-xs px-3 py-1 rounded-full font-medium border border-purple-200">Supervisão de Equipes</span>
-                            <span class="bg-purple-50 text-purple-700 text-xs px-3 py-1 rounded-full font-medium border border-purple-200">Gestão de Conflitos</span>
-                            <span class="bg-purple-50 text-purple-700 text-xs px-3 py-1 rounded-full font-medium border border-purple-200">Rotinas Administrativas</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Formação -->
-            <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-                <h2 class="text-2xl font-bold text-slate-800 mb-6 border-b border-slate-100 pb-3"><i class="fas fa-graduation-cap text-emerald-500 mr-2"></i> Formação</h2>
-                
-                <div class="mb-4">
-                    <p class="text-sm font-bold text-slate-800">Tecnólogo em Marketing Digital</p>
-                    <p class="text-xs text-slate-500">UNOPAR | 2021 - 2022</p>
-                </div>
-                
-                <h3 class="text-sm font-bold text-slate-700 mt-6 mb-3">Cursos e Certificações</h3>
-                <ul class="space-y-3">
-                    <li class="text-sm text-slate-600">
-                        <span class="block font-medium text-slate-800">Gestão da Comunicação e do Marketing em Clubes de Futebol</span>
-                        <span class="text-xs text-slate-500">IFCE / Min. do Esporte | 2025</span>
-                    </li>
-                    <li class="text-sm text-slate-600">
-                        <span class="block font-medium text-slate-800">Comunicação de Marketing Digital</span>
-                        <span class="text-xs text-slate-500">UNOPAR | 2022</span>
-                    </li>
-                    <li class="text-sm text-slate-600">
-                        <span class="block font-medium text-slate-800">Copywriting (Escrita Persuasiva)</span>
-                        <span class="text-xs text-slate-500">Rock University | 2021</span>
-                    </li>
-                </ul>
-            </section>
-        </aside>
-
-        <!-- Coluna Direita (Experiência Profissional) -->
-        <div class="lg:col-span-2 space-y-8">
-            <h2 class="text-3xl font-bold text-slate-800 border-b-2 border-emerald-500 pb-2 inline-block"><i class="fas fa-briefcase text-emerald-500 mr-2"></i> Experiência Profissional</h2>
-            
-            <div class="relative border-l-2 border-slate-200 pl-6 space-y-10 ml-3">
-                
-                <!-- Experiência 1 -->
-                <div class="relative">
-                    <div class="absolute -left-[35px] top-1 w-4 h-4 bg-emerald-500 rounded-full border-4 border-white shadow"></div>
-                    <h3 class="text-xl font-bold text-slate-800">Gestão de Comunidades e Relacionamento Digital</h3>
-                    <p class="text-emerald-600 font-medium text-sm mb-2">Projetos Digitais (YouTube) | <span class="text-slate-500">2021 - Atual</span></p>
-                    <ul class="list-disc list-outside ml-4 space-y-2 text-slate-600 text-sm">
-                        <li>Interação diária e atendimento ao público (inscritos/seguidores) através das redes sociais e moderação de comentários.</li>
-                        <li>Análise de métricas de satisfação, retenção e perfil do público para guiar e adaptar a comunicação.</li>
-                        <li>Escuta ativa para identificar as demandas dos usuários, garantindo um engajamento orgânico e positivo.</li>
-                    </ul>
-                </div>
-
-                <!-- Experiência 2 -->
-                <div class="relative">
-                    <div class="absolute -left-[35px] top-1 w-4 h-4 bg-slate-300 rounded-full border-4 border-white"></div>
-                    <h3 class="text-xl font-bold text-slate-800">Promotor de Vendas</h3>
-                    <p class="text-emerald-600 font-medium text-sm mb-2">Lexikon Editora Digital LTDA | <span class="text-slate-500">Setembro de 2023</span></p>
-                    <ul class="list-disc list-outside ml-4 space-y-2 text-slate-600 text-sm">
-                        <li>Atuação em contrato temporário de 10 dias durante a Bienal do Rio, aplicando técnicas de promoção e relacionamento com o cliente.</li>
-                    </ul>
-                </div>
-
-                <!-- Experiência 3 -->
-                <div class="relative">
-                    <div class="absolute -left-[35px] top-1 w-4 h-4 bg-slate-300 rounded-full border-4 border-white"></div>
-                    <h3 class="text-xl font-bold text-slate-800">Gestão Comercial e Relacionamento</h3>
-                    <p class="text-emerald-600 font-medium text-sm mb-2">PWJ Sistemas e Soluções | <span class="text-slate-500">2022 - 2023</span></p>
-                    <ul class="list-disc list-outside ml-4 space-y-2 text-slate-600 text-sm">
-                        <li>Prospecção de clientes e atendimento focado no entendimento aprofundado de necessidades comerciais.</li>
-                        <li>Integração de processos operacionais para facilitar a comunicação entre a empresa e o cliente final.</li>
-                        <li>Suporte comercial e organização de serviços através de mídias digitais (WhatsApp, Instagram).</li>
-                    </ul>
-                </div>
-
-                <!-- Experiência 4 -->
-                <div class="relative">
-                    <div class="absolute -left-[35px] top-1 w-4 h-4 bg-slate-300 rounded-full border-4 border-white"></div>
-                    <h3 class="text-xl font-bold text-slate-800">Monitor Trainee / Atendimento ao Público</h3>
-                    <p class="text-emerald-600 font-medium text-sm mb-2">JG Care Diagnósticos (Lab. Sérgio Franco) | <span class="text-slate-500">2012 - 2021</span></p>
-                    <ul class="list-disc list-outside ml-4 space-y-2 text-slate-600 text-sm">
-                        <li>Atuação presencial por 9 anos garantindo a excelência na jornada do paciente com recepção humanizada.</li>
-                        <li>Marcação de exames, triagem, esclarecimento de dúvidas e resolução ágil de conflitos operacionais.</li>
-                        <li>Operação de caixa, organização de fluxos e suporte em atividades administrativas da unidade.</li>
-                        <li>Supervisão da equipe de atendimento, assegurando o cumprimento das metas e padrões de qualidade.</li>
-                    </ul>
-                </div>
-
-                <!-- Experiência 5 -->
-                <div class="relative">
-                    <div class="absolute -left-[35px] top-1 w-4 h-4 bg-slate-300 rounded-full border-4 border-white"></div>
-                    <h3 class="text-xl font-bold text-slate-800">Pré-atendimento e Suporte (Jovem Aprendiz)</h3>
-                    <p class="text-emerald-600 font-medium text-sm mb-2">Citibank | <span class="text-slate-500">2010 - 2012</span></p>
-                    <ul class="list-disc list-outside ml-4 space-y-2 text-slate-600 text-sm">
-                        <li>Primeiro ponto de contato com clientes da agência, fornecendo orientação e suporte técnico.</li>
-                        <li>Esclarecimento de dúvidas básicas sobre serviços de câmbio, pagamentos e rotinas financeiras.</li>
-                    </ul>
-                </div>
-
-                 <!-- Experiência 6 -->
-                 <div class="relative">
-                    <div class="absolute -left-[35px] top-1 w-4 h-4 bg-slate-300 rounded-full border-4 border-white"></div>
-                    <h3 class="text-xl font-bold text-slate-800">Atendimento Interno e Externo (Estagiário)</h3>
-                    <p class="text-emerald-600 font-medium text-sm mb-2">Assembleia Legislativa do RJ (ALERJ) | <span class="text-slate-500">2007 - 2009</span></p>
-                    <ul class="list-disc list-outside ml-4 space-y-2 text-slate-600 text-sm">
-                        <li>Recepção e direcionamento do público geral, assegurando comunicação clara e prestativa.</li>
-                        <li>Digitação, organização documental e tramitação de processos administrativos.</li>
-                    </ul>
-                </div>
-
             </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Card Compositor / Spotify -->
+                <div class="reveal-on-scroll opacity-0 translate-y-6 transition-all duration-700 rounded-3xl bg-obsidian-900/80 backdrop-blur-xl border border-white/15 p-8 flex flex-col justify-between hover:border-[#1DB954]/60 transition-all shadow-2xl">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-[#1DB954]/15 text-[#1DB954] flex items-center justify-center">
+                                <i class="fab fa-spotify text-3xl"></i>
+                            </div>
+                            <!-- Equalizador Animado -->
+                            <div class="flex items-end gap-1 h-7 px-3 py-1.5 rounded-xl bg-black/40 border border-white/10">
+                                <span class="w-1 bg-[#1DB954] rounded-full animate-eq1"></span>
+                                <span class="w-1 bg-[#1DB954] rounded-full animate-eq2"></span>
+                                <span class="w-1 bg-[#1DB954] rounded-full animate-eq3"></span>
+                                <span class="w-1 bg-[#1DB954] rounded-full animate-eq4"></span>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-white mb-3" data-i18n="music_title">Compositor Autoral</h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-8" data-i18n="music_desc">
+                            Conheça meu trabalho autoral e minhas composições disponíveis nas principais plataformas digitais de streaming.
+                        </p>
+                    </div>
+                    <a
+                        href="https://open.spotify.com/intl-pt/artist/7zhoHBAheG9qYTmgiJEmBq"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full py-3.5 px-6 rounded-2xl bg-[#1DB954] hover:bg-[#1ed760] text-obsidian-950 font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg shadow-[#1DB954]/20 transition-all"
+                    >
+                        <i class="fab fa-spotify text-lg"></i>
+                        <span data-i18n="btn_listen">Ouvir no Spotify</span>
+                    </a>
+                </div>
+
+                <!-- Card Ebook -->
+                <div class="reveal-on-scroll opacity-0 translate-y-6 transition-all duration-700 rounded-3xl bg-obsidian-900/80 backdrop-blur-xl border border-white/15 p-8 flex flex-col justify-between hover:border-blue-400/60 transition-all shadow-2xl">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-blue-500/15 text-blue-400 flex items-center justify-center">
+                                <i class="fas fa-book-open text-2xl"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-300 text-xs font-bold" data-i18n="ebook_badge">Publicação Digital</span>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-white mb-3" data-i18n="ebook_title">Ebook Oficial</h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-8" data-i18n="ebook_desc">
+                            Conteúdo exclusivo desenvolvido para compartilhar estratégia, comunicação e conhecimento prático de forma acessível e direta.
+                        </p>
+                    </div>
+                    <a
+                        href="https://pay.monetizze.com.br/DZG353391"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full py-3.5 px-6 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg shadow-blue-600/25 transition-all"
+                    >
+                        <i class="fas fa-shopping-cart"></i>
+                        <span data-i18n="btn_get_ebook">Acessar Meu Ebook</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TRAJETÓRIA PROFISSIONAL, FORMAÇÃO E COMPETÊNCIAS                      -->
+    <!-- ===================================================================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+            <!-- COLUNA ESQUERDA: LINHA DO TEMPO DE EXPERIÊNCIA PROFISSIONAL -->
+            <section id="experiencia" class="lg:col-span-7 reveal-on-scroll opacity-0 translate-y-6 transition-all duration-700">
+                <div class="rounded-3xl bg-obsidian-900/75 backdrop-blur-md border border-white/10 p-6 sm:p-8 lg:p-10 shadow-2xl">
+                    <div class="flex items-center gap-4 mb-10">
+                        <div class="w-12 h-12 rounded-2xl bg-emeraldBrand-500/15 border border-emeraldBrand-500/30 flex items-center justify-center text-emeraldBrand-400">
+                            <i class="fas fa-briefcase text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-emeraldBrand-400" data-i18n="exp_kicker">Carreira</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-white" data-i18n="exp_title">Experiência Profissional</h2>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Vertical -->
+                    <div class="relative border-l-2 border-obsidian-700 pl-7 sm:pl-8 space-y-10 ml-2">
+
+                        <!-- Experiência 1 -->
+                        <div class="relative group">
+                            <span class="absolute -left-[37px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-emeraldBrand-500 ring-4 ring-obsidian-950 shadow-lg shadow-emeraldBrand-500/50"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <h3 class="text-lg sm:text-xl font-bold text-white" data-i18n="exp1_role">Gestão de Comunidades e Relacionamento Digital</h3>
+                                <span class="px-2.5 py-1 rounded-lg bg-emeraldBrand-500/15 text-emeraldBrand-300 text-xs font-semibold" data-i18n="exp1_date">2021 - Atual</span>
+                            </div>
+                            <p class="text-sm font-medium text-emeraldBrand-400 mb-3" data-i18n="exp1_comp">Projetos Digitais (YouTube) • Freelancer</p>
+                            <ul class="space-y-2 text-slate-400 text-sm list-disc list-outside ml-4">
+                                <li data-i18n="exp1_d1">Interação diária e atendimento ao público (inscritos/seguidores) através das redes sociais e moderação de comentários.</li>
+                                <li data-i18n="exp1_d2">Análise de métricas de satisfação, retenção e perfil do público para guiar e adaptar a comunicação.</li>
+                                <li data-i18n="exp1_d3">Escuta ativa para identificar as demandas dos usuários, garantindo um engajamento orgânico e positivo.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Experiência 2 -->
+                        <div class="relative group">
+                            <span class="absolute -left-[37px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-slate-600 group-hover:bg-emeraldBrand-400 ring-4 ring-obsidian-950 transition-colors"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <h3 class="text-lg sm:text-xl font-bold text-white" data-i18n="exp2_role">Promotor de Vendas</h3>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 text-slate-300 text-xs font-semibold" data-i18n="exp2_date">Setembro / 2023</span>
+                            </div>
+                            <p class="text-sm font-medium text-emeraldBrand-400 mb-3">Lexikon Editora Digital LTDA • Rio de Janeiro</p>
+                            <ul class="space-y-2 text-slate-400 text-sm list-disc list-outside ml-4">
+                                <li data-i18n="exp2_d1">Atuação em contrato temporário de 10 dias durante a Bienal do Rio, aplicando técnicas de promoção e relacionamento com o cliente.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Experiência 3 -->
+                        <div class="relative group">
+                            <span class="absolute -left-[37px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-slate-600 group-hover:bg-emeraldBrand-400 ring-4 ring-obsidian-950 transition-colors"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <h3 class="text-lg sm:text-xl font-bold text-white" data-i18n="exp3_role">Gestão Comercial e Relacionamento</h3>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 text-slate-300 text-xs font-semibold">2022 - 2023</span>
+                            </div>
+                            <p class="text-sm font-medium text-emeraldBrand-400 mb-3" data-i18n="exp3_comp">PWJ Sistemas e Soluções • Freelancer</p>
+                            <ul class="space-y-2 text-slate-400 text-sm list-disc list-outside ml-4">
+                                <li data-i18n="exp3_d1">Prospecção de clientes e atendimento focado no entendimento aprofundado de necessidades comerciais.</li>
+                                <li data-i18n="exp3_d2">Integração de processos operacionais para facilitar a comunicação entre a empresa e o cliente final.</li>
+                                <li data-i18n="exp3_d3">Suporte comercial e organização de serviços através de mídias digitais (WhatsApp, Instagram).</li>
+                            </ul>
+                        </div>
+
+                        <!-- Experiência 4 -->
+                        <div class="relative group">
+                            <span class="absolute -left-[37px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-slate-600 group-hover:bg-emeraldBrand-400 ring-4 ring-obsidian-950 transition-colors"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <h3 class="text-lg sm:text-xl font-bold text-white" data-i18n="exp4_role">Monitor Trainee / Atendimento ao Público</h3>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 text-slate-300 text-xs font-semibold">2012 - 2021</span>
+                            </div>
+                            <p class="text-sm font-medium text-emeraldBrand-400 mb-3">JG Care Diagnósticos (Lab. Sérgio Franco)</p>
+                            <ul class="space-y-2 text-slate-400 text-sm list-disc list-outside ml-4">
+                                <li data-i18n="exp4_d1">Atuação presencial por 9 anos garantindo a excelência na jornada do paciente com recepção humanizada e acolhimento.</li>
+                                <li data-i18n="exp4_d2">Marcação de exames, triagem, esclarecimento de dúvidas e resolução ágil de conflitos operacionais.</li>
+                                <li data-i18n="exp4_d3">Operação de caixa, organização de fluxos e suporte em atividades administrativas da unidade.</li>
+                                <li data-i18n="exp4_d4">Supervisão da equipe de atendimento, assegurando o cumprimento das metas e padrões de qualidade da instituição.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Experiência 5 -->
+                        <div class="relative group">
+                            <span class="absolute -left-[37px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-slate-600 group-hover:bg-emeraldBrand-400 ring-4 ring-obsidian-950 transition-colors"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <h3 class="text-lg sm:text-xl font-bold text-white" data-i18n="exp5_role">Pré-atendimento e Suporte (Jovem Aprendiz)</h3>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 text-slate-300 text-xs font-semibold">2010 - 2012</span>
+                            </div>
+                            <p class="text-sm font-medium text-emeraldBrand-400 mb-3">Citibank • Rio de Janeiro</p>
+                            <ul class="space-y-2 text-slate-400 text-sm list-disc list-outside ml-4">
+                                <li data-i18n="exp5_d1">Primeiro ponto de contato com clientes da agência, fornecendo orientação e suporte técnico.</li>
+                                <li data-i18n="exp5_d2">Esclarecimento de dúvidas básicas sobre serviços de câmbio, pagamentos e rotinas financeiras.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Experiência 6 -->
+                        <div class="relative group">
+                            <span class="absolute -left-[37px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-slate-600 group-hover:bg-emeraldBrand-400 ring-4 ring-obsidian-950 transition-colors"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <h3 class="text-lg sm:text-xl font-bold text-white" data-i18n="exp6_role">Atendimento Interno e Externo (Estagiário)</h3>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 text-slate-300 text-xs font-semibold">2007 - 2009</span>
+                            </div>
+                            <p class="text-sm font-medium text-emeraldBrand-400 mb-3">Assembleia Legislativa do RJ (ALERJ)</p>
+                            <ul class="space-y-2 text-slate-400 text-sm list-disc list-outside ml-4">
+                                <li data-i18n="exp6_d1">Recepção e direcionamento do público geral, assegurando comunicação clara e prestativa.</li>
+                                <li data-i18n="exp6_d2">Digitação, organização documental e tramitação de processos administrativos.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COLUNA DIREITA: COMPETÊNCIAS, FORMAÇÃO E CERTIFICAÇÕES -->
+            <aside id="competencias" class="lg:col-span-5 space-y-8">
+
+                <!-- Competências & Habilidades (4 Grupos do Currículo Atualizado) -->
+                <section class="reveal-on-scroll opacity-0 translate-y-6 transition-all duration-700 rounded-3xl bg-obsidian-900/75 backdrop-blur-md border border-white/10 p-6 sm:p-8 shadow-2xl">
+                    <div class="flex items-center gap-3 mb-7">
+                        <div class="w-11 h-11 rounded-2xl bg-emeraldBrand-500/15 border border-emeraldBrand-500/30 flex items-center justify-center text-emeraldBrand-400">
+                            <i class="fas fa-layer-group text-lg"></i>
+                        </div>
+                        <h2 class="text-2xl font-extrabold text-white" data-i18n="skills_title">Competências</h2>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Grupo 1: Atendimento -->
+                        <div>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-emeraldBrand-400 mb-3" data-i18n="sg1">Atendimento</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-xl bg-emeraldBrand-500/10 border border-emeraldBrand-500/20 text-emeraldBrand-300 text-xs font-medium" data-i18n="sk1">Trato com o Público</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-emeraldBrand-500/10 border border-emeraldBrand-500/20 text-emeraldBrand-300 text-xs font-medium" data-i18n="sk2">Empatia & Escuta Ativa</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-emeraldBrand-500/10 border border-emeraldBrand-500/20 text-emeraldBrand-300 text-xs font-medium" data-i18n="sk3">Resolução de Problemas</span>
+                            </div>
+                        </div>
+
+                        <!-- Grupo 2: Gestão -->
+                        <div>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-purple-400 mb-3" data-i18n="sg2">Gestão</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs font-medium" data-i18n="sk4">Supervisão de Equipes</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs font-medium" data-i18n="sk5">Gestão de Conflitos</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs font-medium" data-i18n="sk6">Relacionamento Interpessoal</span>
+                            </div>
+                        </div>
+
+                        <!-- Grupo 3: Comunicação -->
+                        <div>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-400 mb-3" data-i18n="sg3">Comunicação & Marketing</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-xs font-medium" data-i18n="sk7">Comunicação Assertiva</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-xs font-medium" data-i18n="sk8">Atendimento Multicanal</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-xs font-medium" data-i18n="sk9">Gestão de Comunidades</span>
+                            </div>
+                        </div>
+
+                        <!-- Grupo 4: Operacional & Web -->
+                        <div>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-3" data-i18n="sg4">Operacional & Web</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-medium" data-i18n="sk10">Rotinas Administrativas</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-medium" data-i18n="sk11">Operação de Caixa</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-medium" data-i18n="sk12">Pacote Office & Web Design</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Formação Acadêmica e Certificações (Atualizado com Udemy 2026) -->
+                <section class="reveal-on-scroll opacity-0 translate-y-6 transition-all duration-700 rounded-3xl bg-obsidian-900/75 backdrop-blur-md border border-white/10 p-6 sm:p-8 shadow-2xl">
+                    <div class="flex items-center gap-3 mb-7">
+                        <div class="w-11 h-11 rounded-2xl bg-emeraldBrand-500/15 border border-emeraldBrand-500/30 flex items-center justify-center text-emeraldBrand-400">
+                            <i class="fas fa-graduation-cap text-lg"></i>
+                        </div>
+                        <h2 class="text-2xl font-extrabold text-white" data-i18n="edu_title">Formação & Cursos</h2>
+                    </div>
+
+                    <!-- Graduação -->
+                    <div class="p-4 rounded-2xl bg-emeraldBrand-500/10 border border-emeraldBrand-500/25 mb-6">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldBrand-400" data-i18n="edu_degree_tag">Graduação</span>
+                        <h3 class="text-base font-bold text-white mt-1" data-i18n="edu1_title">Tecnólogo em Marketing Digital</h3>
+                        <p class="text-xs text-slate-300 mt-1">UNOPAR • 2021 - 2022</p>
+                    </div>
+
+                    <!-- Lista de Certificações -->
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4" data-i18n="certs_title">Cursos e Certificações</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 pb-3 border-b border-white/5">
+                            <span class="mt-1 w-2 h-2 rounded-full bg-emeraldBrand-400 shrink-0"></span>
+                            <div>
+                                <p class="text-sm font-semibold text-white" data-i18n="cert0">Assistente Administrativo (10,5h)</p>
+                                <p class="text-xs text-emeraldBrand-400 mt-0.5">Udemy • 2026</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3 pb-3 border-b border-white/5">
+                            <span class="mt-1 w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>
+                            <div>
+                                <p class="text-sm font-semibold text-slate-200" data-i18n="cert1">Gestão da Comunicação e do Marketing em Clubes de Futebol (40h)</p>
+                                <p class="text-xs text-slate-400 mt-0.5">IFCE / Min. do Esporte • 2025</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3 pb-3 border-b border-white/5">
+                            <span class="mt-1 w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>
+                            <div>
+                                <p class="text-sm font-semibold text-slate-200" data-i18n="cert2">Gestão de Comunicação e Marketing Digital</p>
+                                <p class="text-xs text-slate-400 mt-0.5">UNOPAR • 2022</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1 w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>
+                            <div>
+                                <p class="text-sm font-semibold text-slate-200" data-i18n="cert3">Copywriting (Escrita Persuasiva)</p>
+                                <p class="text-xs text-slate-400 mt-0.5">Rock University • 2021</p>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+            </aside>
         </div>
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-slate-900 text-slate-400 py-8 text-center mt-10">
-        <div class="flex justify-center gap-6 mb-4">
-            <a href="https://wa.me/5521972515504" class="hover:text-white transition"><i class="fab fa-whatsapp text-2xl"></i></a>
-            <a href="https://www.instagram.com/matheusaguiar.es/" class="hover:text-white transition"><i class="fab fa-instagram text-2xl"></i></a>
-            <a href="https://open.spotify.com/intl-pt/artist/7zhoHBAheG9qYTmgiJEmBq" class="hover:text-white transition"><i class="fab fa-spotify text-2xl"></i></a>
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO PARALLAX DE CONTATO & CALL-TO-ACTION                            -->
+    <!-- ===================================================================== -->
+    <section id="contato" class="relative py-24 overflow-hidden border-t border-white/10">
+        <!-- Fundo Parallax 3 -->
+        <div
+            data-parallax-speed="0.25"
+            class="parallax-layer absolute -inset-y-24 inset-x-0 bg-cover bg-center bg-no-repeat bg-[url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop')] opacity-25 will-change-transform"
+        ></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-obsidian-950 via-obsidian-950/85 to-obsidian-950"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="rounded-3xl bg-obsidian-900/80 backdrop-blur-xl border border-white/15 p-8 sm:p-12 shadow-2xl">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emeraldBrand-500/15 text-emeraldBrand-300 text-xs font-bold mb-4">
+                    <i class="fas fa-paper-plane"></i>
+                    <span data-i18n="contact_kicker">Vamos Conversar</span>
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mb-4" data-i18n="contact_title">
+                    Pronto para elevar seu próximo projeto ou equipe?
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-8" data-i18n="contact_desc">
+                    Entre em contato direto pelo WhatsApp, redes sociais ou copie meu e-mail profissional com um clique.
+                </p>
+
+                <div class="flex flex-wrap justify-center gap-3 sm:gap-4">
+                    <a
+                        href="https://wa.me/5521972515504"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-emeraldBrand-500 hover:bg-emeraldBrand-600 text-obsidian-950 font-bold text-sm shadow-lg shadow-emeraldBrand-500/25 transition-all hover:-translate-y-0.5"
+                    >
+                        <i class="fab fa-whatsapp text-lg"></i>
+                        <span>(21) 97251-5504</span>
+                    </a>
+
+                    <button
+                        type="button"
+                        onclick="copyEmail()"
+                        class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm transition-all hover:-translate-y-0.5"
+                    >
+                        <i class="fas fa-copy text-emeraldBrand-400"></i>
+                        <span data-i18n="btn_copy_email">Copiar E-mail</span>
+                    </button>
+
+                    <a
+                        href="https://www.instagram.com/matheuseliseu1/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-95 text-white font-semibold text-sm shadow-lg shadow-pink-600/20 transition-all hover:-translate-y-0.5"
+                    >
+                        <i class="fab fa-instagram text-lg"></i>
+                        <span>@matheuseliseu1</span>
+                    </a>
+                </div>
+            </div>
         </div>
-        <p class="text-sm">
-            © 2026 Matheus Eliseu. Todos os direitos reservados.
-        </p>
-        <p class="text-xs mt-2 text-slate-500">Rio de Janeiro - RJ | meliseudasilva@gmail.com</p>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- RODAPÉ                                                                -->
+    <!-- ===================================================================== -->
+    <footer class="bg-obsidian-950 border-t border-white/10 py-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <p class="text-sm font-semibold text-white">
+                    © 2026 Matheus Aguiar Eliseu da Silva.
+                    <span class="text-slate-400 font-normal" data-i18n="footer_rights">Todos os direitos reservados.</span>
+                </p>
+                <p class="text-xs text-slate-500 mt-1">Rio de Janeiro - RJ • meliseudasilva@gmail.com</p>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="https://wa.me/5521972515504" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-obsidian-900 border border-white/10 flex items-center justify-center text-slate-400 hover:text-emeraldBrand-400 hover:border-emeraldBrand-400/50 transition-all">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="https://www.instagram.com/matheuseliseu1/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-obsidian-900 border border-white/10 flex items-center justify-center text-slate-400 hover:text-pink-400 hover:border-pink-400/50 transition-all">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://open.spotify.com/intl-pt/artist/7zhoHBAheG9qYTmgiJEmBq" target="_blank" rel="noopener noreferrer" aria-label="Spotify" class="w-10 h-10 rounded-xl bg-obsidian-900 border border-white/10 flex items-center justify-center text-slate-400 hover:text-[#1DB954] hover:border-[#1DB954]/50 transition-all">
+                    <i class="fab fa-spotify"></i>
+                </a>
+                <a href="#inicio" aria-label="Voltar ao topo" class="w-10 h-10 rounded-xl bg-emeraldBrand-500/15 border border-emeraldBrand-500/30 flex items-center justify-center text-emeraldBrand-400 hover:bg-emeraldBrand-500 hover:text-obsidian-950 transition-all">
+                    <i class="fas fa-arrow-up"></i>
+                </a>
+            </div>
+        </div>
     </footer>
 
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: PAINEL DO CONTADOR DE VISITANTES                             -->
+    <!-- ===================================================================== -->
+    <div id="visitor-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="w-full max-w-md rounded-3xl bg-obsidian-900 border border-white/15 p-6 sm:p-7 shadow-2xl relative">
+            <button type="button" onclick="closeVisitorModal()" aria-label="Fechar" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center transition-colors">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-emeraldBrand-500/15 border border-emeraldBrand-500/30 text-emeraldBrand-400 flex items-center justify-center">
+                    <i class="fas fa-chart-line text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-extrabold text-white" data-i18n="vm_title">Contador de Visitantes</h3>
+                    <p class="text-xs text-slate-400" data-i18n="vm_sub">Estatísticas do portfólio em tempo real</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mb-5">
+                <div class="rounded-2xl bg-obsidian-950 border border-white/10 p-4 text-center">
+                    <p class="text-xs text-slate-400 uppercase font-semibold" data-i18n="vm_total_label">Total de Visitas</p>
+                    <p id="modal-visitor-total" class="text-3xl font-black text-emeraldBrand-400 mt-1 tabular-nums">1</p>
+                </div>
+                <div class="rounded-2xl bg-obsidian-950 border border-white/10 p-4 text-center">
+                    <p class="text-xs text-slate-400 uppercase font-semibold" data-i18n="vm_likes_label">Curtidas</p>
+                    <p id="modal-likes-total" class="text-3xl font-black text-pink-400 mt-1 tabular-nums">0</p>
+                </div>
+            </div>
+
+            <div class="rounded-2xl bg-obsidian-950/70 border border-white/5 p-3.5 text-xs text-slate-400 space-y-1.5 mb-6">
+                <div class="flex justify-between">
+                    <span data-i18n="vm_last_visit">Último acesso registrado:</span>
+                    <span id="modal-last-visit" class="text-slate-200 font-medium">--</span>
+                </div>
+                <div class="flex justify-between">
+                    <span data-i18n="vm_sync_mode">Armazenamento:</span>
+                    <span id="modal-sync-status" class="text-emeraldBrand-400 font-semibold">Ativo</span>
+                </div>
+            </div>
+
+            <div class="flex gap-3">
+                <button
+                    type="button"
+                    onclick="registerPortfolioLike()"
+                    class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-pink-600 to-rose-500 hover:opacity-95 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-95"
+                >
+                    <i class="fas fa-heart"></i>
+                    <span data-i18n="vm_btn_like">Curtir Portfólio</span>
+                </button>
+                <button
+                    type="button"
+                    onclick="closeVisitorModal()"
+                    class="py-3 px-5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm transition-colors"
+                    data-i18n="btn_close"
+                >
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: DEMO INTERATIVA DO SISTEMA DE BANCO DE DADOS DE FUNCIONÁRIOS -->
+    <!-- ===================================================================== -->
+    <div id="db-demo-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md">
+        <div class="w-full max-w-5xl max-h-[90vh] flex flex-col rounded-3xl bg-obsidian-900 border border-white/15 shadow-2xl overflow-hidden">
+            <!-- Cabeçalho do Modal -->
+            <div class="flex items-center justify-between px-5 sm:px-6 py-4 bg-obsidian-950 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emeraldBrand-500/15 text-emeraldBrand-400 flex items-center justify-center">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-white" data-i18n="proj0_title">Sistema de Banco de Dados — Funcionários</h3>
+                        <p class="text-xs text-slate-400" data-i18n="demo_modal_sub">Demonstração interativa funcional baseada no projeto original</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeDbDemoModal()" aria-label="Fechar" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Corpo Rolável da Demo -->
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-5">
+                <!-- Cards de Estatísticas -->
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="rounded-2xl bg-obsidian-950 border border-white/10 p-4">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="demo_total">Total</span>
+                        <p id="demo-stat-total" class="text-2xl font-black text-white mt-1">5</p>
+                    </div>
+                    <div class="rounded-2xl bg-obsidian-950 border border-white/10 p-4">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="demo_depts">Departamentos</span>
+                        <p id="demo-stat-depts" class="text-2xl font-black text-cyan-400 mt-1">5</p>
+                    </div>
+                    <div class="rounded-2xl bg-obsidian-950 border border-white/10 p-4">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="demo_active">Ativos</span>
+                        <p id="demo-stat-active" class="text-2xl font-black text-emeraldBrand-400 mt-1">4</p>
+                    </div>
+                </div>
+
+                <!-- Barra de Busca, Filtros e Novo Cadastro -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <input
+                        id="demo-search"
+                        type="text"
+                        oninput="renderDemoTable()"
+                        placeholder="Buscar por nome, cargo ou departamento..."
+                        class="flex-1 px-4 py-2.5 rounded-xl bg-obsidian-950 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emeraldBrand-400"
+                    >
+                    <select id="demo-status-filter" onchange="renderDemoTable()" class="px-4 py-2.5 rounded-xl bg-obsidian-950 border border-white/15 text-sm text-white focus:outline-none focus:border-emeraldBrand-400">
+                        <option value="">Todos os status</option>
+                        <option value="Ativo">Ativo</option>
+                        <option value="Férias">Férias</option>
+                        <option value="Afastado">Afastado</option>
+                    </select>
+                    <button type="button" onclick="toggleDemoForm()" class="px-4 py-2.5 rounded-xl bg-emeraldBrand-500 hover:bg-emeraldBrand-600 text-obsidian-950 font-bold text-sm whitespace-nowrap transition-colors">
+                        <i class="fas fa-plus mr-1"></i> <span data-i18n="demo_add_btn">Adicionar</span>
+                    </button>
+                </div>
+
+                <!-- Formulário Rápido para Adicionar Funcionário -->
+                <form id="demo-add-form" onsubmit="addDemoEmployee(event)" class="hidden rounded-2xl bg-obsidian-950 border border-emeraldBrand-500/30 p-4 grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    <input id="demo-name" required placeholder="Nome completo *" class="px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-white">
+                    <input id="demo-role" required placeholder="Cargo *" class="px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-white">
+                    <input id="demo-dept" required placeholder="Departamento *" class="px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-white">
+                    <div class="flex gap-2">
+                        <select id="demo-status" class="flex-1 px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-white">
+                            <option value="Ativo">Ativo</option>
+                            <option value="Férias">Férias</option>
+                            <option value="Afastado">Afastado</option>
+                        </select>
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-emeraldBrand-500 text-obsidian-950 font-bold text-sm">OK</button>
+                    </div>
+                </form>
+
+                <!-- Tabela Responsiva -->
+                <div class="rounded-2xl border border-white/10 overflow-x-auto bg-obsidian-950">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-obsidian-800/80 text-slate-400 text-xs uppercase">
+                            <tr>
+                                <th class="px-4 py-3" data-i18n="demo_col_emp">Funcionário</th>
+                                <th class="px-4 py-3" data-i18n="demo_col_role">Cargo / Área</th>
+                                <th class="px-4 py-3" data-i18n="demo_col_status">Status</th>
+                                <th class="px-4 py-3 text-right" data-i18n="demo_col_action">Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="demo-tbody" class="divide-y divide-white/5"></tbody>
+                    </table>
+                </div>
+
+                <!-- Rodapé de Exportação da Demo -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                    <button type="button" onclick="resetDemoEmployees()" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-semibold">
+                        <i class="fas fa-rotate-left mr-1.5"></i> <span data-i18n="demo_reset">Restaurar Exemplos</span>
+                    </button>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="exportDemoExcel()" class="px-4 py-2.5 rounded-xl bg-emeraldBrand-500/20 hover:bg-emeraldBrand-500/30 border border-emeraldBrand-500/40 text-emeraldBrand-300 font-bold text-xs">
+                            <i class="fas fa-file-excel mr-1.5"></i> Excel (.xls)
+                        </button>
+                        <button type="button" onclick="exportDemoCSV()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs">
+                            <i class="fas fa-file-csv mr-1.5"></i> CSV
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOAST DE NOTIFICAÇÃO (SUBSTITUI ALERT)                                -->
+    <!-- ===================================================================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[60] pointer-events-none flex flex-col gap-2"></div>
+
+    <!-- ===================================================================== -->
+    <!-- SCRIPTS: FAVICON DINÂMICO, PARALLAX, TRADUÇÃO (5 IDIOMAS), VISITANTES -->
+    <!-- ===================================================================== -->
+    <script>
+        /* ===================================================================
+         * 1. FOTO DE PERFIL, AVATAR DA NAVBAR E FAVICON SINCRONIZADOS
+         * Tenta carregar 'foto-perfil.jpg', depois 'Sans titre 21.jpg',
+         * depois 'Sans titre 21.jpg.jpg' e aplica automaticamente na foto
+         * principal, no ícone da barra superior e no Favicon.
+         * =================================================================== */
+        (function setupProfileAndFavicon() {
+            const localCandidates = [
+                'foto-perfil.jpg',
+                'Sans titre 21.jpg',
+                'Sans titre 21.jpg.jpg'
+            ];
+            const fallbackAvatar = 'https://ui-avatars.com/api/?name=Matheus+Eliseu&background=10b981&color=050811&size=512&bold=true';
+
+            const imgEl = document.getElementById('profile-photo');
+            const navImgEl = document.getElementById('nav-profile-photo');
+            const navFallbackEl = document.getElementById('nav-profile-fallback');
+            const faviconEl = document.getElementById('dynamic-favicon');
+            const appleIconEl = document.getElementById('dynamic-apple-icon');
+
+            let idx = 0;
+
+            function syncAll(src, isFallback) {
+                if (imgEl) imgEl.src = src;
+                if (faviconEl) faviconEl.href = src;
+                if (appleIconEl) appleIconEl.href = src;
+
+                if (navImgEl && navFallbackEl) {
+                    if (isFallback) {
+                        navImgEl.classList.add('hidden');
+                        navFallbackEl.classList.remove('hidden');
+                        navFallbackEl.classList.add('flex');
+                    } else {
+                        navImgEl.src = src;
+                        navImgEl.classList.remove('hidden');
+                        navFallbackEl.classList.add('hidden');
+                        navFallbackEl.classList.remove('flex');
+                    }
+                }
+            }
+
+            if (imgEl) {
+                imgEl.addEventListener('error', function () {
+                    idx += 1;
+                    if (idx < localCandidates.length) {
+                        syncAll(localCandidates[idx], false);
+                    } else if (idx === localCandidates.length) {
+                        syncAll(fallbackAvatar, true);
+                    }
+                });
+
+                imgEl.addEventListener('load', function () {
+                    const loadedSrc = imgEl.currentSrc || imgEl.src;
+                    const isFallback = loadedSrc.includes('ui-avatars.com');
+                    if (faviconEl) faviconEl.href = loadedSrc;
+                    if (appleIconEl) appleIconEl.href = loadedSrc;
+                    if (navImgEl && navFallbackEl && !isFallback) {
+                        navImgEl.src = loadedSrc;
+                        navImgEl.classList.remove('hidden');
+                        navFallbackEl.classList.add('hidden');
+                    }
+                });
+            }
+        })();
+
+        /* ===================================================================
+         * 2. MOTOR DE PARALLAX SUAVE (COMPATÍVEL COM DESKTOP E MOBILE)
+         * =================================================================== */
+        (function initParallaxAndReveal() {
+            const parallaxLayers = document.querySelectorAll('.parallax-layer');
+            let ticking = false;
+
+            function updateParallax() {
+                const viewportHeight = window.innerHeight;
+                parallaxLayers.forEach((layer) => {
+                    const parent = layer.parentElement;
+                    if (!parent) return;
+                    const rect = parent.getBoundingClientRect();
+                    // Só anima quando a seção está visível ou próxima da viewport
+                    if (rect.bottom >= -150 && rect.top <= viewportHeight + 150) {
+                        const speed = parseFloat(layer.getAttribute('data-parallax-speed')) || 0.25;
+                        const offset = (rect.top - viewportHeight * 0.5) * speed;
+                        layer.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+                    }
+                });
+                ticking = false;
+            }
+
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(updateParallax);
+                    ticking = true;
+                }
+            }, { passive: true });
+
+            window.addEventListener('resize', updateParallax, { passive: true });
+            updateParallax();
+
+            // Animação de Revelação Suave ao Rolar (IntersectionObserver)
+            const revealEls = document.querySelectorAll('.reveal-on-scroll');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.remove('opacity-0', 'translate-y-6');
+                            entry.target.classList.add('opacity-100', 'translate-y-0');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+                revealEls.forEach((el) => observer.observe(el));
+            } else {
+                revealEls.forEach((el) => el.classList.remove('opacity-0', 'translate-y-6'));
+            }
+        })();
+
+        /* ===================================================================
+         * 3. SISTEMA DE CONTAGEM DE VISITANTES (LOCALSTORAGE + CURTIDAS)
+         * =================================================================== */
+        const VISITOR_STORAGE_KEY = 'matheus_portfolio_visitors_v1';
+        const LIKES_STORAGE_KEY = 'matheus_portfolio_likes_v1';
+        const LAST_VISIT_KEY = 'matheus_portfolio_last_visit_v1';
+
+        let visitorState = {
+            count: 1,
+            likes: 12,
+            lastVisit: ''
+        };
+
+        function initVisitorCounter() {
+            try {
+                const savedCount = parseInt(localStorage.getItem(VISITOR_STORAGE_KEY) || '0', 10);
+                const savedLikes = parseInt(localStorage.getItem(LIKES_STORAGE_KEY) || '12', 10);
+                const prevVisit = localStorage.getItem(LAST_VISIT_KEY);
+
+                // Incrementa a visita atual
+                const newCount = (isNaN(savedCount) ? 0 : savedCount) + 1;
+                localStorage.setItem(VISITOR_STORAGE_KEY, String(newCount));
+
+                const nowFormatted = new Date().toLocaleString('pt-BR', {
+                    day: '2-digit', month: '2-digit', year: 'numeric',
+                    hour: '2-digit', minute: '2-digit'
+                });
+                localStorage.setItem(LAST_VISIT_KEY, nowFormatted);
+
+                visitorState.count = newCount;
+                visitorState.likes = isNaN(savedLikes) ? 12 : savedLikes;
+                visitorState.lastVisit = prevVisit || nowFormatted;
+            } catch (err) {
+                visitorState.count = 1;
+                visitorState.lastVisit = new Date().toLocaleTimeString();
+            }
+
+            animateCounter('visitor-count-badge', visitorState.count);
+            updateVisitorModalUI();
+        }
+
+        function animateCounter(elementId, target) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            const duration = 600;
+            const start = performance.now();
+            function step(now) {
+                const progress = Math.min((now - start) / duration, 1);
+                const value = Math.max(1, Math.floor(progress * target));
+                el.textContent = value.toLocaleString();
+                if (progress < 1) requestAnimationFrame(step);
+                else el.textContent = target.toLocaleString();
+            }
+            requestAnimationFrame(step);
+        }
+
+        function updateVisitorModalUI() {
+            const totalEl = document.getElementById('modal-visitor-total');
+            const likesEl = document.getElementById('modal-likes-total');
+            const lastEl = document.getElementById('modal-last-visit');
+            if (totalEl) totalEl.textContent = visitorState.count.toLocaleString();
+            if (likesEl) likesEl.textContent = visitorState.likes.toLocaleString();
+            if (lastEl) lastEl.textContent = visitorState.lastVisit;
+        }
+
+        function openVisitorModal() {
+            updateVisitorModalUI();
+            document.getElementById('visitor-modal').classList.remove('hidden');
+        }
+
+        function closeVisitorModal() {
+            document.getElementById('visitor-modal').classList.add('hidden');
+        }
+
+        function registerPortfolioLike() {
+            visitorState.likes += 1;
+            try {
+                localStorage.setItem(LIKES_STORAGE_KEY, String(visitorState.likes));
+            } catch (e) {}
+            updateVisitorModalUI();
+            showToast(translations[currentLang].toast_like);
+        }
+
+        /* ===================================================================
+         * 4. DICIONÁRIO COMPLETO DE TRADUÇÃO (PT-BR, ES, EN, DE, JA)
+         * =================================================================== */
+        let currentLang = 'pt';
+
+        const translations = {
+            pt: {
+                page_title: "Matheus Eliseu | Portfólio Profissional",
+                nav_sub: "Portfólio Profissional",
+                nav_home: "Início",
+                nav_projects: "Projetos",
+                nav_creative: "Música & Ebook",
+                nav_exp: "Experiência",
+                nav_skills: "Competências",
+                nav_contact: "Contato",
+                visitors_label: "visitantes",
+                hero_badge: "Disponível para projetos & oportunidades • Rio de Janeiro, RJ",
+                hero_role: "Especialista em Atendimento • Marketing Digital • Web Designer • Compositor",
+                hero_bio: "Profissional com mais de 10 anos de sólida experiência em Atendimento ao Cliente, Marketing Digital e Relacionamento Multicanal. Uno empatia, escuta ativa e design estratégico para transformar jornadas digitais em resultados memoráveis — além de expressar minha arte como compositor.",
+                btn_whatsapp: "Fale Comigo",
+                btn_see_projects: "Ver Projetos",
+                btn_spotify: "Meu Spotify",
+                btn_ebook: "Meu Ebook",
+                float_exp: "Atendimento & Digital",
+                stat_1: "Anos de Experiência",
+                stat_2: "Projetos & Sistemas Web",
+                stat_years: "anos",
+                stat_3: "Excelência no Setor de Saúde",
+                stat_4: "Idiomas no Portfólio",
+                proj_kicker: "Portfólio Selecionado",
+                proj_title: "Projetos de Web Design & Sistemas",
+                proj_subtitle: "Interfaces responsivas, landing pages estratégicas e aplicações web funcionais criadas com foco em clareza, estética e conversão.",
+                proj0_tag: "Aplicação Web Interativa • Destaque",
+                proj0_title: "Sistema de Banco de Dados — Funcionários",
+                proj0_desc: "Sistema web completo em arquivo único com cadastro, edição, exclusão, busca instantânea, filtros por departamento e status, armazenamento local offline e exportação direta para Excel (.xls) e CSV.",
+                btn_open_demo: "Testar Sistema (Demo Interativa)",
+                btn_export_sample: "Baixar Planilha (.xls)",
+                proj1_cat: "Site Institucional",
+                proj1_title: "Deputado Estadual",
+                proj1_desc: "Site institucional voltado para figura pública. Design focado em transparência, apresentação de propostas e engajamento digital com o eleitorado.",
+                proj2_cat: "Vitrine Digital",
+                proj2_title: "Belle Boutique",
+                proj2_desc: "Vitrine virtual elegante para loja de moda. Layout responsivo projetado para destacar produtos com sofisticação e facilitar a navegação do cliente.",
+                proj3_cat: "Landing Page",
+                proj3_title: "Vet Vida",
+                proj3_desc: "Landing page para clínica veterinária. Estrutura acolhedora que transmite confiança e cuidado, com áreas claras para serviços e contatos.",
+                btn_visit: "Visitar o Site",
+                creative_kicker: "Além do Corporativo",
+                creative_title: "Expressão Artística & Publicações",
+                creative_subtitle: "A comunicação também vive na arte e no conhecimento compartilhado. Conheça minhas composições musicais e meu material digital.",
+                music_title: "Compositor Autoral",
+                music_desc: "Conheça meu trabalho autoral e minhas composições disponíveis nas principais plataformas digitais de streaming.",
+                btn_listen: "Ouvir no Spotify",
+                ebook_badge: "Publicação Digital",
+                ebook_title: "Ebook Oficial",
+                ebook_desc: "Conteúdo exclusivo desenvolvido para compartilhar estratégia, comunicação e conhecimento prático de forma acessível e direta.",
+                btn_get_ebook: "Acessar Meu Ebook",
+                exp_kicker: "Carreira",
+                exp_title: "Experiência Profissional",
+                exp1_role: "Gestão de Comunidades e Relacionamento Digital",
+                exp1_date: "2021 - Atual",
+                exp1_comp: "Projetos Digitais (YouTube) • Freelancer",
+                exp1_d1: "Interação diária e atendimento ao público (inscritos/seguidores) através das redes sociais e moderação de comentários.",
+                exp1_d2: "Análise de métricas de satisfação, retenção e perfil do público para guiar e adaptar a comunicação.",
+                exp1_d3: "Escuta ativa para identificar as demandas dos usuários, garantindo um engajamento orgânico e positivo.",
+                exp2_role: "Promotor de Vendas",
+                exp2_date: "Setembro / 2023",
+                exp2_d1: "Atuação em contrato temporário de 10 dias durante a Bienal do Rio, aplicando técnicas de promoção e relacionamento com o cliente.",
+                exp3_role: "Gestão Comercial e Relacionamento",
+                exp3_comp: "PWJ Sistemas e Soluções • Freelancer",
+                exp3_d1: "Prospecção de clientes e atendimento focado no entendimento aprofundado de necessidades comerciais.",
+                exp3_d2: "Integração de processos operacionais para facilitar a comunicação entre a empresa e o cliente final.",
+                exp3_d3: "Suporte comercial e organização de serviços através de mídias digitais (WhatsApp, Instagram).",
+                exp4_role: "Monitor Trainee / Atendimento ao Público",
+                exp4_d1: "Atuação presencial por 9 anos garantindo a excelência na jornada do paciente com recepção humanizada e acolhimento.",
+                exp4_d2: "Marcação de exames, triagem, esclarecimento de dúvidas e resolução ágil de conflitos operacionais.",
+                exp4_d3: "Operação de caixa, organização de fluxos e suporte em atividades administrativas da unidade.",
+                exp4_d4: "Supervisão da equipe de atendimento, assegurando o cumprimento das metas e padrões de qualidade da instituição.",
+                exp5_role: "Pré-atendimento e Suporte (Jovem Aprendiz)",
+                exp5_d1: "Primeiro ponto de contato com clientes da agência, fornecendo orientação e suporte técnico.",
+                exp5_d2: "Esclarecimento de dúvidas básicas sobre serviços de câmbio, pagamentos e rotinas financeiras.",
+                exp6_role: "Atendimento Interno e Externo (Estagiário)",
+                exp6_d1: "Recepção e direcionamento do público geral, assegurando comunicação clara e prestativa.",
+                exp6_d2: "Digitação, organização documental e tramitação de processos administrativos.",
+                skills_title: "Competências",
+                sg1: "Atendimento",
+                sk1: "Trato com o Público",
+                sk2: "Empatia & Escuta Ativa",
+                sk3: "Resolução de Problemas",
+                sg2: "Gestão",
+                sk4: "Supervisão de Equipes",
+                sk5: "Gestão de Conflitos",
+                sk6: "Relacionamento Interpessoal",
+                sg3: "Comunicação & Marketing",
+                sk7: "Comunicação Assertiva",
+                sk8: "Atendimento Multicanal",
+                sk9: "Gestão de Comunidades",
+                sg4: "Operacional & Web",
+                sk10: "Rotinas Administrativas",
+                sk11: "Operação de Caixa",
+                sk12: "Pacote Office & Web Design",
+                edu_title: "Formação & Cursos",
+                edu_degree_tag: "Graduação",
+                edu1_title: "Tecnólogo em Marketing Digital",
+                certs_title: "Cursos e Certificações",
+                cert0: "Assistente Administrativo (10,5h)",
+                cert1: "Gestão da Comunicação e do Marketing em Clubes de Futebol (40h)",
+                cert2: "Gestão de Comunicação e Marketing Digital",
+                cert3: "Copywriting (Escrita Persuasiva)",
+                contact_kicker: "Vamos Conversar",
+                contact_title: "Pronto para elevar seu próximo projeto ou equipe?",
+                contact_desc: "Entre em contato direto pelo WhatsApp, redes sociais ou copie meu e-mail profissional com um clique.",
+                btn_copy_email: "Copiar E-mail",
+                footer_rights: "Todos os direitos reservados.",
+                vm_title: "Contador de Visitantes",
+                vm_sub: "Estatísticas do portfólio em tempo real",
+                vm_total_label: "Total de Visitas",
+                vm_likes_label: "Curtidas",
+                vm_last_visit: "Último acesso registrado:",
+                vm_sync_mode: "Armazenamento:",
+                vm_btn_like: "Curtir Portfólio",
+                btn_close: "Fechar",
+                demo_modal_sub: "Demonstração interativa funcional baseada no projeto original",
+                demo_total: "Total",
+                demo_depts: "Departamentos",
+                demo_active: "Ativos",
+                demo_add_btn: "Adicionar",
+                demo_col_emp: "Funcionário",
+                demo_col_role: "Cargo / Área",
+                demo_col_status: "Status",
+                demo_col_action: "Ação",
+                demo_reset: "Restaurar Exemplos",
+                toast_copy: "E-mail copiado: meliseudasilva@gmail.com",
+                toast_like: "Obrigado pelo incentivo! Curtida registrada.",
+                toast_lang: "Idioma alterado para Português (BR)",
+                toast_export: "Planilha exportada com sucesso!"
+            },
+            es: {
+                page_title: "Matheus Eliseu | Portafolio Profesional",
+                nav_sub: "Portafolio Profesional",
+                nav_home: "Inicio",
+                nav_projects: "Proyectos",
+                nav_creative: "Música y Ebook",
+                nav_exp: "Experiencia",
+                nav_skills: "Habilidades",
+                nav_contact: "Contacto",
+                visitors_label: "visitantes",
+                hero_badge: "Disponible para proyectos y oportunidades • Río de Janeiro, Brasil",
+                hero_role: "Especialista en Atención • Marketing Digital • Diseñador Web • Compositor",
+                hero_bio: "Profesional con más de 10 años de sólida experiencia en Atención al Cliente, Marketing Digital y Relación Multicanal. Combino empatía, escucha activa y diseño estratégico para transformar experiencias digitales en resultados memorables, además de expresar mi arte como compositor.",
+                btn_whatsapp: "Contáctame",
+                btn_see_projects: "Ver Proyectos",
+                btn_spotify: "Mi Spotify",
+                btn_ebook: "Mi Ebook",
+                float_exp: "Atención y Digital",
+                stat_1: "Años de Experiencia",
+                stat_2: "Proyectos y Sistemas Web",
+                stat_years: "años",
+                stat_3: "Excelencia en el Sector Salud",
+                stat_4: "Idiomas en el Portafolio",
+                proj_kicker: "Portafolio Destacado",
+                proj_title: "Proyectos de Diseño Web y Sistemas",
+                proj_subtitle: "Interfaces responsivas, landing pages estratégicas y aplicaciones web funcionales diseñadas con enfoque en claridad, estética y conversión.",
+                proj0_tag: "Aplicación Web Interactiva • Destacado",
+                proj0_title: "Sistema de Base de Datos — Empleados",
+                proj0_desc: "Aplicación web completa en un solo archivo con registro, edición, eliminación, búsqueda instantánea, filtros por departamento y estado, almacenamiento offline y exportación directa a Excel (.xls) y CSV.",
+                btn_open_demo: "Probar Sistema (Demo Interactiva)",
+                btn_export_sample: "Descargar Excel (.xls)",
+                proj1_cat: "Sitio Institucional",
+                proj1_title: "Diputado Estatal",
+                proj1_desc: "Sitio web institucional dirigido a figura pública. Diseño enfocado en transparencia, presentación de propuestas y compromiso digital con los votantes.",
+                proj2_cat: "Escaparate Digital",
+                proj2_title: "Belle Boutique",
+                proj2_desc: "Escaparate virtual elegante para tienda de moda. Diseño responsivo proyectado para destacar productos con sofisticación y facilitar la navegación.",
+                proj3_cat: "Landing Page",
+                proj3_title: "Vet Vida",
+                proj3_desc: "Landing page para clínica veterinaria. Estructura acogedora que transmite confianza y cuidado, con áreas claras para servicios y contacto.",
+                btn_visit: "Visitar Sitio",
+                creative_kicker: "Más Allá de lo Corporativo",
+                creative_title: "Expresión Artística y Publicaciones",
+                creative_subtitle: "La comunicación también vive en el arte y el conocimiento compartido. Descubre mis composiciones musicales y mi material digital.",
+                music_title: "Compositor Original",
+                music_desc: "Descubre mi trabajo de autor y mis composiciones disponibles en las principales plataformas digitales de streaming.",
+                btn_listen: "Escuchar en Spotify",
+                ebook_badge: "Publicación Digital",
+                ebook_title: "Ebook Oficial",
+                ebook_desc: "Contenido exclusivo diseñado para compartir estrategia, comunicación y conocimiento práctico de forma accesible y directa.",
+                btn_get_ebook: "Acceder a Mi Ebook",
+                exp_kicker: "Trayectoria",
+                exp_title: "Experiencia Profesional",
+                exp1_role: "Gestión de Comunidades y Relación Digital",
+                exp1_date: "2021 - Actual",
+                exp1_comp: "Proyectos Digitales (YouTube) • Freelancer",
+                exp1_d1: "Interacción diaria y atención al público (suscriptores/seguidores) a través de redes sociales y moderación de comentarios.",
+                exp1_d2: "Análisis de métricas de satisfacción, retención y perfil de audiencia para guiar y adaptar la comunicación.",
+                exp1_d3: "Escucha activa para identificar demandas de los usuarios, asegurando un compromiso orgánico y positivo.",
+                exp2_role: "Promotor de Ventas",
+                exp2_date: "Septiembre / 2023",
+                exp2_d1: "Actuación en contrato temporal de 10 días durante la Bienal de Río, aplicando técnicas de promoción y relación con el cliente.",
+                exp3_role: "Gestión Comercial y Relación",
+                exp3_comp: "PWJ Sistemas e Soluções • Freelancer",
+                exp3_d1: "Prospección de clientes y atención enfocada en la comprensión profunda de necesidades comerciales.",
+                exp3_d2: "Integración de procesos operativos para facilitar la comunicación entre la empresa y el cliente final.",
+                exp3_d3: "Soporte comercial y organización de servicios a través de medios digitales (WhatsApp, Instagram).",
+                exp4_role: "Monitor Trainee / Atención al Público",
+                exp4_d1: "Actuación presencial durante 9 años garantizando excelencia en la experiencia del paciente con recepción humanizada.",
+                exp4_d2: "Programación de exámenes, triaje, aclaración de dudas y resolución ágil de conflictos operativos.",
+                exp4_d3: "Operación de caja, organización de flujos y soporte en actividades administrativas de la unidad.",
+                exp4_d4: "Supervisión del equipo de atención, asegurando el cumplimiento de metas y estándares de calidad.",
+                exp5_role: "Preatención y Soporte (Joven Aprendiz)",
+                exp5_d1: "Primer punto de contacto con clientes de la sucursal, brindando orientación y soporte técnico.",
+                exp5_d2: "Aclaración de dudas básicas sobre servicios de cambio, pagos y rutinas financieras.",
+                exp6_role: "Atención Interna y Externa (Pasante)",
+                exp6_d1: "Recepción y orientación del público general, asegurando una comunicación clara y servicial.",
+                exp6_d2: "Digitación, organización documental y tramitación de procesos administrativos.",
+                skills_title: "Habilidades",
+                sg1: "Atención al Cliente",
+                sk1: "Trato con el Público",
+                sk2: "Empatía y Escucha Activa",
+                sk3: "Resolución de Problemas",
+                sg2: "Gestión",
+                sk4: "Supervisión de Equipos",
+                sk5: "Gestión de Conflictos",
+                sk6: "Relación Interpersonal",
+                sg3: "Comunicación y Marketing",
+                sk7: "Comunicación Asertiva",
+                sk8: "Atención Multicanal",
+                sk9: "Gestión de Comunidades",
+                sg4: "Operaciones y Web",
+                sk10: "Rutinas Administrativas",
+                sk11: "Operación de Caja",
+                sk12: "Paquete Office y Diseño Web",
+                edu_title: "Formación y Cursos",
+                edu_degree_tag: "Título Universitario",
+                edu1_title: "Tecnólogo en Marketing Digital",
+                certs_title: "Cursos y Certificaciones",
+                cert0: "Asistente Administrativo (10,5h)",
+                cert1: "Gestión de Comunicación y Marketing en Clubes de Fútbol (40h)",
+                cert2: "Gestión de Comunicación y Marketing Digital",
+                cert3: "Copywriting (Escritura Persuasiva)",
+                contact_kicker: "Hablemos",
+                contact_title: "¿Listo para impulsar tu próximo proyecto o equipo?",
+                contact_desc: "Contáctame directamente por WhatsApp, redes sociales o copia mi correo profesional con un clic.",
+                btn_copy_email: "Copiar Correo",
+                footer_rights: "Todos los derechos reservados.",
+                vm_title: "Contador de Visitantes",
+                vm_sub: "Estadísticas del portafolio en tiempo real",
+                vm_total_label: "Visitas Totales",
+                vm_likes_label: "Me Gusta",
+                vm_last_visit: "Último acceso registrado:",
+                vm_sync_mode: "Almacenamiento:",
+                vm_btn_like: "Me Gusta el Portafolio",
+                btn_close: "Cerrar",
+                demo_modal_sub: "Demostración interactiva funcional basada en el proyecto original",
+                demo_total: "Total",
+                demo_depts: "Departamentos",
+                demo_active: "Activos",
+                demo_add_btn: "Añadir",
+                demo_col_emp: "Empleado",
+                demo_col_role: "Cargo / Área",
+                demo_col_status: "Estado",
+                demo_col_action: "Acción",
+                demo_reset: "Restaurar Ejemplos",
+                toast_copy: "Correo copiado: meliseudasilva@gmail.com",
+                toast_like: "¡Gracias por tu apoyo! Me gusta registrado.",
+                toast_lang: "Idioma cambiado a Español",
+                toast_export: "¡Archivo exportado con éxito!"
+            },
+            en: {
+                page_title: "Matheus Eliseu | Professional Portfolio",
+                nav_sub: "Professional Portfolio",
+                nav_home: "Home",
+                nav_projects: "Projects",
+                nav_creative: "Music & Ebook",
+                nav_exp: "Experience",
+                nav_skills: "Skills",
+                nav_contact: "Contact",
+                visitors_label: "visitors",
+                hero_badge: "Available for projects & opportunities • Rio de Janeiro, Brazil",
+                hero_role: "Customer Service Specialist • Digital Marketing • Web Designer • Composer",
+                hero_bio: "Professional with over 10 years of solid experience in Customer Service, Digital Marketing, and Omnichannel Relationships. I combine empathy, active listening, and strategic design to turn digital journeys into memorable results — while also expressing my creativity as a music composer.",
+                btn_whatsapp: "Contact Me",
+                btn_see_projects: "View Projects",
+                btn_spotify: "My Spotify",
+                btn_ebook: "My Ebook",
+                float_exp: "Service & Digital",
+                stat_1: "Years of Experience",
+                stat_2: "Web Projects & Apps",
+                stat_years: "yrs",
+                stat_3: "Healthcare Service Excellence",
+                stat_4: "Portfolio Languages",
+                proj_kicker: "Selected Work",
+                proj_title: "Web Design & Systems Projects",
+                proj_subtitle: "Responsive interfaces, strategic landing pages, and functional web applications crafted for clarity, aesthetics, and conversion.",
+                proj0_tag: "Interactive Web App • Featured",
+                proj0_title: "Employee Database Management System",
+                proj0_desc: "Complete single-file web application featuring full CRUD, real-time search, department and status filters, offline local persistence, and direct export to Excel (.xls) and CSV.",
+                btn_open_demo: "Launch Interactive Demo",
+                btn_export_sample: "Download Excel (.xls)",
+                proj1_cat: "Institutional Website",
+                proj1_title: "State Representative",
+                proj1_desc: "Institutional website built for a public figure. Focused on transparency, policy presentation, and digital voter engagement.",
+                proj2_cat: "Digital Storefront",
+                proj2_title: "Belle Boutique",
+                proj2_desc: "Elegant virtual storefront for a fashion brand. Responsive layout tailored to showcase collections with sophistication and smooth navigation.",
+                proj3_cat: "Landing Page",
+                proj3_title: "Vet Vida",
+                proj3_desc: "Landing page for a veterinary clinic. Welcoming structure conveying trust and care, with clear service sections and quick contact points.",
+                btn_visit: "Visit Website",
+                creative_kicker: "Beyond Corporate",
+                creative_title: "Artistic Expression & Publications",
+                creative_subtitle: "Communication also thrives in art and shared knowledge. Explore my original music compositions and digital publication.",
+                music_title: "Music Composer",
+                music_desc: "Discover my original songwriting and compositions available across major digital streaming platforms.",
+                btn_listen: "Listen on Spotify",
+                ebook_badge: "Digital Publication",
+                ebook_title: "Official Ebook",
+                ebook_desc: "Exclusive digital material crafted to share strategy, communication, and actionable knowledge in a clear, accessible format.",
+                btn_get_ebook: "Get My Ebook",
+                exp_kicker: "Career",
+                exp_title: "Professional Experience",
+                exp1_role: "Community Management & Digital Relationships",
+                exp1_date: "2021 - Present",
+                exp1_comp: "Digital Projects (YouTube) • Freelancer",
+                exp1_d1: "Daily interaction and audience support (subscribers/followers) across social platforms and comment moderation.",
+                exp1_d2: "Analysis of satisfaction, retention, and audience metrics to guide and refine communication strategy.",
+                exp1_d3: "Active listening to uncover user needs, fostering organic and positive community engagement.",
+                exp2_role: "Sales Promoter",
+                exp2_date: "September 2023",
+                exp2_d1: "10-day temporary assignment during the Rio International Book Biennial, applying promotional and customer engagement techniques.",
+                exp3_role: "Commercial & Relationship Management",
+                exp3_comp: "PWJ Sistemas e Soluções • Freelancer",
+                exp3_d1: "Client prospecting and consultative support focused on deeply understanding business needs.",
+                exp3_d2: "Streamlined operational workflows to bridge communication between company and end clients.",
+                exp3_d3: "Commercial support and service organization across digital channels (WhatsApp, Instagram).",
+                exp4_role: "Monitor Trainee / Customer Service",
+                exp4_d1: "9 years on-site delivering excellence across the patient journey through humanized reception and care.",
+                exp4_d2: "Exam scheduling, triage, inquiry resolution, and agile handling of operational conflicts.",
+                exp4_d3: "Cashier operations, workflow coordination, and administrative unit support.",
+                exp4_d4: "Front-desk team supervision ensuring SLA targets and institutional quality standards.",
+                exp5_role: "Pre-Service & Support (Apprentice)",
+                exp5_d1: "First point of contact for branch clients, delivering guidance and technical assistance.",
+                exp5_d2: "Answered inquiries regarding foreign exchange services, payments, and banking routines.",
+                exp6_role: "Internal & External Service (Intern)",
+                exp6_d1: "Welcomed and directed general visitors with clear, helpful communication.",
+                exp6_d2: "Document organization, typing, and routing of administrative procedures.",
+                skills_title: "Skills & Competencies",
+                sg1: "Customer Service",
+                sk1: "Public Relations",
+                sk2: "Empathy & Active Listening",
+                sk3: "Problem Solving",
+                sg2: "Management",
+                sk4: "Team Supervision",
+                sk5: "Conflict Management",
+                sk6: "Interpersonal Skills",
+                sg3: "Communication & Marketing",
+                sk7: "Assertive Communication",
+                sk8: "Omnichannel Support",
+                sk9: "Community Management",
+                sg4: "Operations & Web",
+                sk10: "Administrative Routines",
+                sk11: "Cashier Operations",
+                sk12: "MS Office & Web Design",
+                edu_title: "Education & Certifications",
+                edu_degree_tag: "Degree",
+                edu1_title: "Associate Degree in Digital Marketing",
+                certs_title: "Courses & Certifications",
+                cert0: "Administrative Assistant (10.5h)",
+                cert1: "Communication & Marketing Management in Football Clubs (40h)",
+                cert2: "Communication & Digital Marketing Management",
+                cert3: "Copywriting (Persuasive Writing)",
+                contact_kicker: "Let's Talk",
+                contact_title: "Ready to elevate your next project or team?",
+                contact_desc: "Reach out directly via WhatsApp, social media, or copy my professional email with one click.",
+                btn_copy_email: "Copy Email",
+                footer_rights: "All rights reserved.",
+                vm_title: "Visitor Counter",
+                vm_sub: "Real-time portfolio statistics",
+                vm_total_label: "Total Visits",
+                vm_likes_label: "Likes",
+                vm_last_visit: "Last recorded visit:",
+                vm_sync_mode: "Storage:",
+                vm_btn_like: "Like Portfolio",
+                btn_close: "Close",
+                demo_modal_sub: "Functional interactive demo based on the original web app",
+                demo_total: "Total",
+                demo_depts: "Departments",
+                demo_active: "Active",
+                demo_add_btn: "Add",
+                demo_col_emp: "Employee",
+                demo_col_role: "Role / Dept",
+                demo_col_status: "Status",
+                demo_col_action: "Action",
+                demo_reset: "Reset Samples",
+                toast_copy: "Email copied: meliseudasilva@gmail.com",
+                toast_like: "Thank you for your support! Like recorded.",
+                toast_lang: "Language switched to English",
+                toast_export: "Spreadsheet exported successfully!"
+            },
+            de: {
+                page_title: "Matheus Eliseu | Professionelles Portfolio",
+                nav_sub: "Professionelles Portfolio",
+                nav_home: "Startseite",
+                nav_projects: "Projekte",
+                nav_creative: "Musik & E-Book",
+                nav_exp: "Erfahrung",
+                nav_skills: "Kompetenzen",
+                nav_contact: "Kontakt",
+                visitors_label: "Besucher",
+                hero_badge: "Verfügbar für Projekte & Chancen • Rio de Janeiro, Brasilien",
+                hero_role: "Kundenservice-Spezialist • Digitales Marketing • Webdesigner • Komponist",
+                hero_bio: "Fachkraft mit über 10 Jahren fundierter Erfahrung im Kundenservice, Digitalen Marketing und Omnichannel-Beziehungsmanagement. Ich verbinde Empathie, aktives Zuhören und strategisches Design, um digitale Erlebnisse in messbare Ergebnisse zu verwandeln – und drücke meine Kreativität zudem als Komponist aus.",
+                btn_whatsapp: "Kontaktieren",
+                btn_see_projects: "Projekte ansehen",
+                btn_spotify: "Mein Spotify",
+                btn_ebook: "Mein E-Book",
+                float_exp: "Service & Digital",
+                stat_1: "Jahre Erfahrung",
+                stat_2: "Webprojekte & Systeme",
+                stat_years: "Jahre",
+                stat_3: "Exzellenz im Gesundheitswesen",
+                stat_4: "Sprachen im Portfolio",
+                proj_kicker: "Ausgewählte Arbeiten",
+                proj_title: "Webdesign- & Systemprojekte",
+                proj_subtitle: "Responsive Oberflächen, strategische Landingpages und funktionale Webanwendungen mit Fokus auf Klarheit, Ästhetik und Konversion.",
+                proj0_tag: "Interaktive Web-App • Highlight",
+                proj0_title: "Mitarbeiter-Datenbanksystem",
+                proj0_desc: "Vollständige Einzeldatei-Webanwendung mit Erfassung, Bearbeitung, Löschung, Echtzeitsuche, Abteilungs- und Statusfiltern, Offline-Speicherung sowie direktem Export als Excel (.xls) und CSV.",
+                btn_open_demo: "Interaktive Demo testen",
+                btn_export_sample: "Excel herunterladen (.xls)",
+                proj1_cat: "Institutionelle Website",
+                proj1_title: "Landtagsabgeordneter",
+                proj1_desc: "Institutionelle Website für eine Persönlichkeit des öffentlichen Lebens. Fokus auf Transparenz, Vorstellung von Vorschlägen und digitales Bürgerengagement.",
+                proj2_cat: "Digitales Schaufenster",
+                proj2_title: "Belle Boutique",
+                proj2_desc: "Elegantes virtuelles Schaufenster für ein Modegeschäft. Responsives Layout zur stilvollen Produktpräsentation und intuitiven Navigation.",
+                proj3_cat: "Landingpage",
+                proj3_title: "Vet Vida",
+                proj3_desc: "Landingpage für eine Tierklinik. Herzliche Struktur, die Vertrauen und Fürsorge vermittelt, mit klaren Bereichen für Leistungen und Kontakt.",
+                btn_visit: "Website besuchen",
+                creative_kicker: "Über das Geschäftliche hinaus",
+                creative_title: "Künstlerischer Ausdruck & Publikationen",
+                creative_subtitle: "Kommunikation lebt auch in der Kunst und im geteilten Wissen. Entdecken Sie meine musikalischen Kompositionen und mein digitales Buch.",
+                music_title: "Komponist",
+                music_desc: "Entdecken Sie meine eigenen Werke und Kompositionen auf den wichtigsten digitalen Streaming-Plattformen.",
+                btn_listen: "Auf Spotify hören",
+                ebook_badge: "Digitale Publikation",
+                ebook_title: "Offizielles E-Book",
+                ebook_desc: "Exklusiver Leitfaden, um Strategie, Kommunikation und praktisches Wissen verständlich und direkt zu teilen.",
+                btn_get_ebook: "Zum E-Book",
+                exp_kicker: "Werdegang",
+                exp_title: "Berufserfahrung",
+                exp1_role: "Community-Management & Digitale Kundenbindung",
+                exp1_date: "2021 - Heute",
+                exp1_comp: "Digitale Projekte (YouTube) • Freiberuflich",
+                exp1_d1: "Tägliche Interaktion und Betreuung von Abonnenten/Followern über soziale Netzwerke sowie Kommentarmoderation.",
+                exp1_d2: "Analyse von Zufriedenheits-, Bindungs- und Zielgruppenkennzahlen zur Optimierung der Kommunikation.",
+                exp1_d3: "Aktives Zuhören zur Erkennung von Nutzerbedürfnissen für organisches und positives Engagement.",
+                exp2_role: "Verkaufsförderer",
+                exp2_date: "September 2023",
+                exp2_d1: "10-tägiger Einsatz auf der Buchbiennale von Rio mit gezielten Promotions- und Kundenbindungstechniken.",
+                exp3_role: "Vertriebs- & Beziehungsmanagement",
+                exp3_comp: "PWJ Sistemas e Soluções • Freiberuflich",
+                exp3_d1: "Kundenakquise und Beratung mit tiefem Verständnis für geschäftliche Anforderungen.",
+                exp3_d2: "Integration operativer Prozesse zur besseren Kommunikation zwischen Unternehmen und Endkunden.",
+                exp3_d3: "Vertriebsunterstützung und Serviceorganisation über digitale Kanäle (WhatsApp, Instagram).",
+                exp4_role: "Monitor Trainee / Kundenbetreuung",
+                exp4_d1: "9 Jahre Vor-Ort-Erfahrung mit exzellenter, menschlicher Patientenbetreuung.",
+                exp4_d2: "Terminvergabe für Untersuchungen, Triage, Klärung von Fragen und schnelle Lösung operativer Konflikte.",
+                exp4_d3: "Kassenbetrieb, Ablauforganisation und Unterstützung administrativer Aufgaben der Einrichtung.",
+                exp4_d4: "Leitung des Serviceteams zur Sicherstellung von Zielen und Qualitätsstandards.",
+                exp5_role: "Vorbetreuung & Support (Auszubildender)",
+                exp5_d1: "Erster Ansprechpartner für Filialkunden mit Orientierung und technischer Hilfe.",
+                exp5_d2: "Beantwortung grundlegender Fragen zu Devisengeschäften, Zahlungen und Finanzabläufen.",
+                exp6_role: "Interner & Externer Service (Praktikant)",
+                exp6_d1: "Empfang und Weiterleitung von Besuchern mit klarer und hilfsbereiter Kommunikation.",
+                exp6_d2: "Datenerfassung, Dokumentenorganisation und Bearbeitung von Verwaltungsprozessen.",
+                skills_title: "Kompetenzen",
+                sg1: "Kundenservice",
+                sk1: "Umgang mit Kunden",
+                sk2: "Empathie & Aktives Zuhören",
+                sk3: "Problemlösung",
+                sg2: "Management",
+                sk4: "Teamleitung",
+                sk5: "Konfliktmanagement",
+                sk6: "Zwischenmenschliche Stärke",
+                sg3: "Kommunikation & Marketing",
+                sk7: "Klare Kommunikation",
+                sk8: "Omnichannel-Service",
+                sk9: "Community-Management",
+                sg4: "Betrieb & Web",
+                sk10: "Verwaltungsabläufe",
+                sk11: "Kassenführung",
+                sk12: "MS Office & Webdesign",
+                edu_title: "Ausbildung & Zertifikate",
+                edu_degree_tag: "Studium",
+                edu1_title: "Abschluss in Digitalem Marketing",
+                certs_title: "Kurse & Zertifizierungen",
+                cert0: "Verwaltungsassistent (10,5 Std.)",
+                cert1: "Kommunikations- & Marketingmanagement in Fußballvereinen (40 Std.)",
+                cert2: "Kommunikations- & Digital-Marketing-Management",
+                cert3: "Copywriting (Überzeugendes Schreiben)",
+                contact_kicker: "Sprechen wir",
+                contact_title: "Bereit, Ihr nächstes Projekt oder Team zu stärken?",
+                contact_desc: "Kontaktieren Sie mich direkt per WhatsApp, über soziale Netzwerke oder kopieren Sie meine E-Mail-Adresse mit einem Klick.",
+                btn_copy_email: "E-Mail kopieren",
+                footer_rights: "Alle Rechte vorbehalten.",
+                vm_title: "Besucherzähler",
+                vm_sub: "Echtzeit-Statistiken des Portfolios",
+                vm_total_label: "Besuche gesamt",
+                vm_likes_label: "Gefällt mir",
+                vm_last_visit: "Letzter Zugriff:",
+                vm_sync_mode: "Speicherung:",
+                vm_btn_like: "Portfolio liken",
+                btn_close: "Schließen",
+                demo_modal_sub: "Funktionale interaktive Demo basierend auf der Original-Webanwendung",
+                demo_total: "Gesamt",
+                demo_depts: "Abteilungen",
+                demo_active: "Aktiv",
+                demo_add_btn: "Hinzufügen",
+                demo_col_emp: "Mitarbeiter",
+                demo_col_role: "Position / Bereich",
+                demo_col_status: "Status",
+                demo_col_action: "Aktion",
+                demo_reset: "Beispiele zurücksetzen",
+                toast_copy: "E-Mail kopiert: meliseudasilva@gmail.com",
+                toast_like: "Vielen Dank für Ihre Unterstützung!",
+                toast_lang: "Sprache auf Deutsch geändert",
+                toast_export: "Tabelle erfolgreich exportiert!"
+            },
+            ja: {
+                page_title: "マテウス・エリゼウ | プロフェッショナル・ポートフォリオ",
+                nav_sub: "ポートフォリオ",
+                nav_home: "ホーム",
+                nav_projects: "制作実績",
+                nav_creative: "音楽・電子書籍",
+                nav_exp: "職務経歴",
+                nav_skills: "スキル",
+                nav_contact: "お問い合わせ",
+                visitors_label: "訪問者",
+                hero_badge: "プロジェクト・お仕事のご相談受付中 • リオデジャネイロ（ブラジル）",
+                hero_role: "カスタマーサービス専門家 • デジタルマーケティング • Webデザイナー • 作曲家",
+                hero_bio: "カスタマーサービス、デジタルマーケティング、マルチチャネル対応において10年以上の確かな経験を持つプロフェッショナル。共感力・傾聴力と戦略的なデザインを融合させ、心に残るデジタル体験と成果を創出します。また作曲家としてもクリエイティブな表現を続けています。",
+                btn_whatsapp: "お問い合わせ",
+                btn_see_projects: "制作実績を見る",
+                btn_spotify: "Spotifyで聴く",
+                btn_ebook: "電子書籍",
+                float_exp: "接客＆デジタル",
+                stat_1: "年の実務経験",
+                stat_2: "Web制作＆システム",
+                stat_years: "年間",
+                stat_3: "医療分野での接客実績",
+                stat_4: "対応言語数",
+                proj_kicker: "厳選ポートフォリオ",
+                proj_title: "Webデザイン＆システム開発実績",
+                proj_subtitle: "明快さ・美しさ・成果にこだわり制作したレスポンシブサイト、ランディングページ、実用的なWebアプリケーションをご紹介します。",
+                proj0_tag: "インタラクティブWebアプリ • 注目実績",
+                proj0_title: "従業員データベース管理システム",
+                proj0_desc: "単一HTMLファイルで完結する本格的な管理Webアプリ。登録・編集・削除（CRUD）、リアルタイム検索、部署・ステータス別フィルタ、オフライン保存、Excel（.xls）およびCSV出力を搭載しています。",
+                btn_open_demo: "インタラクティブデモを試す",
+                btn_export_sample: "Excel出力 (.xls)",
+                proj1_cat: "公式サイト",
+                proj1_title: "州議会議員 公式サイト",
+                proj1_desc: "公人向けの公式Webサイト。透明性、政策紹介、有権者とのデジタルエンゲージメントを重視して設計しました。",
+                proj2_cat: "オンラインショーケース",
+                proj2_title: "Belle Boutique（ベル・ブティック）",
+                proj2_desc: "ファッションブランド向けの洗練されたWebショーケース。商品の魅力を引き立て、快適な閲覧体験を実現するレスポンシブ設計です。",
+                proj3_cat: "ランディングページ",
+                proj3_title: "Vet Vida（動物病院）",
+                proj3_desc: "動物病院向けランディングページ。安心感と温かみを伝えるデザインで、診療案内やお問い合わせ導線を分かりやすく整理しました。",
+                btn_visit: "サイトを見る",
+                creative_kicker: "ビジネスの枠を超えて",
+                creative_title: "音楽創作＆デジタル出版",
+                creative_subtitle: "コミュニケーションはアートや知識の共有にも息づいています。オリジナル楽曲や電子書籍もぜひご覧ください。",
+                music_title: "オリジナル作曲家",
+                music_desc: "主要ストリーミングプラットフォームで配信中のオリジナル楽曲・作曲作品をお聴きいただけます。",
+                btn_listen: "Spotifyで聴く",
+                ebook_badge: "デジタル出版",
+                ebook_title: "公式電子書籍（Ebook）",
+                ebook_desc: "戦略・コミュニケーション・実践的なノウハウを分かりやすくまとめたオリジナル電子書籍です。",
+                btn_get_ebook: "電子書籍を見る",
+                exp_kicker: "キャリア",
+                exp_title: "職務経歴",
+                exp1_role: "コミュニティ運営・デジタルリレーション管理",
+                exp1_date: "2021年 - 現在",
+                exp1_comp: "デジタルプロジェクト（YouTube）• フリーランス",
+                exp1_d1: "SNSやコメント管理を通じた日々の視聴者・フォロワー対応およびコミュニティ活性化。",
+                exp1_d2: "満足度・継続率・視聴者層の指標分析に基づくコミュニケーション戦略の改善。",
+                exp1_d3: "積極的な傾聴によりユーザー要望を把握し、自然で前向きなエンゲージメントを構築。",
+                exp2_role: "セールスプロモーター",
+                exp2_date: "2023年9月",
+                exp2_d1: "リオ国際ブックビエンナーレでの10日間契約にて、販売促進および顧客対応を担当。",
+                exp3_role: "営業管理・カスタマーリレーション",
+                exp3_comp: "PWJ Sistemas e Soluções • フリーランス",
+                exp3_d1: "新規顧客開拓およびビジネス課題の深いヒアリングに基づいた提案・サポート。",
+                exp3_d2: "社内業務プロセスを連携させ、企業と最終顧客間のスムーズな連絡体制を整備。",
+                exp3_d3: "WhatsAppやInstagramを活用した営業サポートとサービス進行管理。",
+                exp4_role: "モニタートレーニー／窓口接客",
+                exp4_d1: "9年間の対面勤務で、温かみのある受付対応と質の高い患者体験を提供。",
+                exp4_d2: "検査予約、トリアージ、問い合わせ対応、現場トラブルの迅速な解決を担当。",
+                exp4_d3: "レジ業務、受付フローの整理、および拠点内の事務サポートを遂行。",
+                exp4_d4: "接客チームの監督として、目標達成と品質基準の維持を推進。",
+                exp5_role: "一次受付・サポート（見習い）",
+                exp5_d1: "銀行支店における最初の接点として、来店客への案内と基本サポートを担当。",
+                exp5_d2: "為替サービス、支払い手続き、金融業務に関する基本的な問い合わせ対応。",
+                exp6_role: "内外窓口対応（インターン）",
+                exp6_d1: "来庁者の受付および案内を行い、明瞭で丁寧なコミュニケーションを実践。",
+                exp6_d2: "データ入力、書類整理、および行政手続きの回覧・管理をサポート。",
+                skills_title: "スキル・専門性",
+                sg1: "カスタマーサービス",
+                sk1: "対人接客・応対",
+                sk2: "共感力＆傾聴力",
+                sk3: "課題解決力",
+                sg2: "マネジメント",
+                sk4: "チーム監督",
+                sk5: "コンフリクト解決",
+                sk6: "対人関係構築",
+                sg3: "広報＆マーケティング",
+                sk7: "的確なコミュニケーション",
+                sk8: "マルチチャネル対応",
+                sk9: "コミュニティ運営",
+                sg4: "実務＆Web制作",
+                sk10: "一般事務・管理",
+                sk11: "レジ・出納業務",
+                sk12: "Office＆Webデザイン",
+                edu_title: "学歴・資格",
+                edu_degree_tag: "学位",
+                edu1_title: "デジタルマーケティング専攻（専門学士）",
+                certs_title: "修了コース・資格",
+                cert0: "事務アシスタント（10.5時間）",
+                cert1: "サッカークラブにおける広報・マーケティング管理（40時間）",
+                cert2: "コミュニケーション＆デジタルマーケティング管理",
+                cert3: "コピーライティング（説得力のある文章術）",
+                contact_kicker: "お気軽にご連絡ください",
+                contact_title: "次のプロジェクトやチームの力になりませんか？",
+                contact_desc: "WhatsAppやSNSから直接ご連絡いただくか、ワンクリックでメールアドレスをコピーできます。",
+                btn_copy_email: "メールをコピー",
+                footer_rights: "All rights reserved.",
+                vm_title: "訪問者カウンター",
+                vm_sub: "ポートフォリオのリアルタイム統計",
+                vm_total_label: "総訪問数",
+                vm_likes_label: "いいね数",
+                vm_last_visit: "前回のアクセス：",
+                vm_sync_mode: "保存状態：",
+                vm_btn_like: "ポートフォリオにいいね",
+                btn_close: "閉じる",
+                demo_modal_sub: "実際の制作アプリをベースにしたインタラクティブデモ",
+                demo_total: "合計",
+                demo_depts: "部署数",
+                demo_active: "在籍中",
+                demo_add_btn: "追加",
+                demo_col_emp: "従業員",
+                demo_col_role: "職種／部署",
+                demo_col_status: "状態",
+                demo_col_action: "操作",
+                demo_reset: "サンプルを復元",
+                toast_copy: "メールをコピーしました: meliseudasilva@gmail.com",
+                toast_like: "応援ありがとうございます！いいねを記録しました。",
+                toast_lang: "言語を日本語に切り替えました",
+                toast_export: "ファイルをエクスポートしました！"
+            }
+        };
+
+        const langCodes = { pt: 'PT', es: 'ES', en: 'EN', de: 'DE', ja: 'JA' };
+        const htmlLangMap = { pt: 'pt-BR', es: 'es', en: 'en', de: 'de', ja: 'ja' };
+
+        function toggleLangMenu() {
+            const menu = document.getElementById('lang-menu');
+            const chevron = document.getElementById('lang-chevron');
+            const isHidden = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden');
+            chevron.classList.toggle('rotate-180', isHidden);
+            document.getElementById('lang-toggle-btn').setAttribute('aria-expanded', String(isHidden));
+        }
+
+        function setLang(lang, silent = false) {
+            if (!translations[lang]) return;
+            currentLang = lang;
+            const dict = translations[lang];
+
+            // Atualiza título da aba e atributo lang
+            document.documentElement.lang = htmlLangMap[lang] || lang;
+            const titleEl = document.getElementById('page-title');
+            if (titleEl && dict.page_title) titleEl.textContent = dict.page_title;
+
+            // Atualiza rótulo do botão tradutor
+            document.getElementById('current-lang-label').textContent = langCodes[lang];
+
+            // Atualiza estado visual dos itens no dropdown
+            document.querySelectorAll('[data-lang-option]').forEach((btn) => {
+                const isSelected = btn.getAttribute('data-lang-option') === lang;
+                btn.classList.toggle('bg-emeraldBrand-500/20', isSelected);
+                btn.classList.toggle('text-white', isSelected);
+                btn.classList.toggle('text-slate-300', !isSelected);
+                const check = btn.querySelector('.lang-check');
+                if (check) check.classList.toggle('hidden', !isSelected);
+            });
+
+            // Aplica todas as traduções nos elementos com data-i18n
+            document.querySelectorAll('[data-i18n]').forEach((el) => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            // Salva preferência
+            try {
+                localStorage.setItem('matheus_portfolio_lang', lang);
+            } catch (e) {}
+
+            // Fecha menu dropdown
+            document.getElementById('lang-menu').classList.add('hidden');
+            document.getElementById('lang-chevron').classList.remove('rotate-180');
+
+            if (!silent && dict.toast_lang) {
+                showToast(dict.toast_lang);
+            }
+        }
+
+        // Fecha dropdown de idioma ao clicar fora
+        document.addEventListener('click', (e) => {
+            const wrapper = document.getElementById('lang-dropdown-wrapper');
+            if (wrapper && !wrapper.contains(e.target)) {
+                document.getElementById('lang-menu').classList.add('hidden');
+                document.getElementById('lang-chevron').classList.remove('rotate-180');
+            }
+        });
+
+        /* ===================================================================
+         * 5. MENU MOBILE E CÓPIA DE E-MAIL (SEM ALERT / COMPATÍVEL COM IFRAME)
+         * =================================================================== */
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            const willOpen = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden');
+            icon.className = willOpen ? 'fas fa-times text-base' : 'fas fa-bars text-base';
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobile-menu').classList.add('hidden');
+            document.getElementById('mobile-menu-icon').className = 'fas fa-bars text-base';
+        }
+
+        function copyEmail() {
+            const email = 'meliseudasilva@gmail.com';
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = email;
+                tempInput.setAttribute('readonly', '');
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast(translations[currentLang].toast_copy);
+            } catch (err) {
+                showToast(email);
+            }
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-obsidian-900/95 border border-emeraldBrand-500/40 text-white text-sm font-medium shadow-2xl shadow-black/60 backdrop-blur-xl animate-fadeUp';
+            toast.innerHTML = `<i class="fas fa-check-circle text-emeraldBrand-400"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2', 'transition-all', 'duration-300');
+                setTimeout(() => toast.remove(), 320);
+            }, 3000);
+        }
+
+        /* ===================================================================
+         * 6. DEMO INTERATIVA DO PROJETO "BANCO DE DADOS DE FUNCIONÁRIOS"
+         * =================================================================== */
+        const SAMPLE_EMPLOYEES = [
+            { id: 1, nome: "Ana Souza", cargo: "Gerente", departamento: "Administrativo", email: "ana@empresa.com", telefone: "(21) 98765-4321", admissao: "2022-03-10", status: "Ativo" },
+            { id: 2, nome: "Carlos Lima", cargo: "Vendedor", departamento: "Vendas", email: "carlos@empresa.com", telefone: "(21) 97654-3210", admissao: "2023-01-15", status: "Ativo" },
+            { id: 3, nome: "Beatriz Costa", cargo: "Atendente", departamento: "Atendimento", email: "bia@empresa.com", telefone: "(21) 96543-2109", admissao: "2023-06-20", status: "Ativo" },
+            { id: 4, nome: "Diego Santos", cargo: "Auxiliar Financeiro", departamento: "Financeiro", email: "diego@empresa.com", telefone: "(21) 95432-1098", admissao: "2024-02-05", status: "Férias" },
+            { id: 5, nome: "Fernanda Alves", cargo: "Designer", departamento: "Marketing", email: "fernanda@empresa.com", telefone: "(21) 94321-0987", admissao: "2024-09-12", status: "Ativo" }
+        ];
+
+        let demoEmployees = [];
+
+        function loadDemoEmployees() {
+            try {
+                const raw = localStorage.getItem('matheus_demo_funcionarios_v1');
+                demoEmployees = raw ? JSON.parse(raw) : SAMPLE_EMPLOYEES.map(item => ({ ...item }));
+            } catch (e) {
+                demoEmployees = SAMPLE_EMPLOYEES.map(item => ({ ...item }));
+            }
+            updateDemoCounters();
+        }
+
+        function saveDemoEmployees() {
+            try {
+                localStorage.setItem('matheus_demo_funcionarios_v1', JSON.stringify(demoEmployees));
+            } catch (e) {}
+            updateDemoCounters();
+        }
+
+        function updateDemoCounters() {
+            const total = demoEmployees.length;
+            const depts = new Set(demoEmployees.map(x => x.departamento)).size;
+            const active = demoEmployees.filter(x => x.status === 'Ativo').length;
+
+            const ids = [
+                ['demo-stat-total', total], ['preview-total-count', total],
+                ['demo-stat-depts', depts], ['preview-dept-count', depts],
+                ['demo-stat-active', active], ['preview-active-count', active]
+            ];
+            ids.forEach(([id, val]) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            });
+        }
+
+        function openDbDemoModal() {
+            renderDemoTable();
+            document.getElementById('db-demo-modal').classList.remove('hidden');
+        }
+
+        function closeDbDemoModal() {
+            document.getElementById('db-demo-modal').classList.add('hidden');
+        }
+
+        function toggleDemoForm() {
+            document.getElementById('demo-add-form').classList.toggle('hidden');
+        }
+
+        function renderDemoTable() {
+            const q = (document.getElementById('demo-search').value || '').toLowerCase();
+            const st = document.getElementById('demo-status-filter').value;
+            const filtered = demoEmployees.filter(x => {
+                const matchText = `${x.nome} ${x.cargo} ${x.departamento}`.toLowerCase().includes(q);
+                const matchStatus = !st || x.status === st;
+                return matchText && matchStatus;
+            });
+
+            updateDemoCounters();
+
+            const tbody = document.getElementById('demo-tbody');
+            if (!filtered.length) {
+                tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-8 text-center text-slate-500">Nenhum registro encontrado.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(emp => {
+                const initials = emp.nome.trim().split(/\s+/).slice(0, 2).map(s => s[0]).join('').toUpperCase();
+                const badgeClass = emp.status === 'Ativo'
+                    ? 'bg-emeraldBrand-500/15 text-emeraldBrand-300 border-emeraldBrand-500/30'
+                    : emp.status === 'Férias'
+                        ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                        : 'bg-rose-500/15 text-rose-300 border-rose-500/30';
+
+                return `
+                    <tr class="hover:bg-white/5 transition-colors">
+                        <td class="px-4 py-3">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-full bg-obsidian-800 border border-white/10 text-emeraldBrand-400 font-bold text-xs flex items-center justify-center shrink-0">${initials}</span>
+                                <div>
+                                    <p class="font-semibold text-white">${emp.nome}</p>
+                                    <p class="text-[11px] text-slate-400">${emp.email || 'colaborador@empresa.com'}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3">
+                            <p class="font-medium text-slate-200">${emp.cargo}</p>
+                            <p class="text-xs text-slate-400">${emp.departamento}</p>
+                        </td>
+                        <td class="px-4 py-3">
+                            <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold border ${badgeClass}">${emp.status}</span>
+                        </td>
+                        <td class="px-4 py-3 text-right">
+                            <button type="button" onclick="deleteDemoEmployee(${emp.id})" class="px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/25 text-rose-300 text-xs font-semibold transition-colors">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function addDemoEmployee(e) {
+            e.preventDefault();
+            const nome = document.getElementById('demo-name').value.trim();
+            const cargo = document.getElementById('demo-role').value.trim();
+            const departamento = document.getElementById('demo-dept').value.trim();
+            const status = document.getElementById('demo-status').value;
+            if (!nome || !cargo || !departamento) return;
+
+            demoEmployees.unshift({
+                id: Date.now(),
+                nome,
+                cargo,
+                departamento,
+                email: `${nome.toLowerCase().split(' ')[0]}@empresa.com`,
+                telefone: '(21) 99999-0000',
+                admissao: new Date().toISOString().slice(0, 10),
+                status
+            });
+            saveDemoEmployees();
+            e.target.reset();
+            toggleDemoForm();
+            renderDemoTable();
+        }
+
+        function deleteDemoEmployee(id) {
+            demoEmployees = demoEmployees.filter(item => item.id !== id);
+            saveDemoEmployees();
+            renderDemoTable();
+        }
+
+        function resetDemoEmployees() {
+            demoEmployees = SAMPLE_EMPLOYEES.map(item => ({ ...item }));
+            saveDemoEmployees();
+            renderDemoTable();
+        }
+
+        function exportDemoExcel() {
+            try {
+                const rows = demoEmployees.map(x =>
+                    `<tr><td>${x.id}</td><td>${x.nome}</td><td>${x.cargo}</td><td>${x.departamento}</td><td>${x.email || ''}</td><td>${x.status}</td></tr>`
+                ).join('');
+                const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body><table border="1"><tr><th>ID</th><th>Nome</th><th>Cargo</th><th>Departamento</th><th>Email</th><th>Status</th></tr>${rows}</table></body></html>`;
+                const blob = new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'banco-de-dados-funcionarios.xls';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast(translations[currentLang].toast_export);
+            } catch (e) {}
+        }
+
+        function exportDemoCSV() {
+            try {
+                let csv = 'ID;Nome;Cargo;Departamento;Email;Status\r\n';
+                demoEmployees.forEach(x => {
+                    csv += `${x.id};"${x.nome}";"${x.cargo}";"${x.departamento}";"${x.email || ''}";"${x.status}"\r\n`;
+                });
+                const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'banco-de-dados-funcionarios.csv';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast(translations[currentLang].toast_export);
+            } catch (e) {}
+        }
+
+        // Fecha modais ao pressionar ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeVisitorModal();
+                closeDbDemoModal();
+            }
+        });
+
+        /* ===================================================================
+         * 7. INICIALIZAÇÃO GLOBAL
+         * =================================================================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            initVisitorCounter();
+            loadDemoEmployees();
+            // Mantém Português (BR) como padrão inicial ou restaura idioma salvo
+            try {
+                const savedLang = localStorage.getItem('matheus_portfolio_lang');
+                if (savedLang && translations[savedLang]) {
+                    setLang(savedLang, true);
+                } else {
+                    setLang('pt', true);
+                }
+            } catch (e) {
+                setLang('pt', true);
+            }
+        });
+    </script>
 </body>
 </html>
